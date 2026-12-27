@@ -27,7 +27,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.head.appendChild(script);
   };
 </script>
-<title>Egypt Hostels, Cheap Flights &amp; Tours for Solo Travelers | Traveliaz</title>
+<title>Egypt Hostels, Flights &amp; Tours for Solo Travelers | Traveliaz</title>
 <meta name="description" content="Top-rated hostels in Cairo, Luxor, Aswan and Hurghada from €1 a night, cheap flights to Egypt, and tours with licensed local guides from $15.">
 <meta name="keywords" content="solo travel Egypt, best hostels in Cairo, hostels Egypt, cheap hotels Egypt, things to do in Cairo, Luxor balloon, Aswan felucca, Hurghada snorkeling, Sharm El Sheikh tours, Egypt car rental, Egypt group travel">
 <meta property="og:title" content="Egypt hostels, cheap flights &amp; tours | Traveliaz">
@@ -967,7 +967,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     const bg = t.closest("#burger"); if (bg) { const m = $("#menu"); const o = m.classList.toggle("open"); bg.setAttribute("aria-expanded", o); return; }
     if (t.closest("#menu a")) { $("#menu").classList.remove("open"); $("#burger").setAttribute("aria-expanded", "false"); }
   });
-  fetch("assets/video/traveliaz-the-world-is-yours.mp4", { method: "HEAD" }).then(r => { if (r.ok && /video/.test(r.headers.get("content-type") || "")) $("#film").hidden = false; }).catch(() => {});
+  // Film section stays hidden until the video file is uploaded (remove the hidden attribute on #film then).
   $("#plan-cars").href = carLink("all");
   $("#plan-transfer").href = out("kiwitaxi", "https://kiwitaxi.com/egypt");
   $("#plan-esim").href = out("airalo", "https://www.airalo.com/egypt-esim");
