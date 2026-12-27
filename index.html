@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});try{if(localStorage.getItem("tz_consent")==="all")gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"})}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -15,15 +16,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://images.unsplash.com">
 <meta name="theme-color" content="#E8075B">
-<!-- Travelpayouts -->
-<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-  (function () {
-      var script = document.createElement("script");
-      script.async = 1;
-      script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrldtp.com/NTk2NzUz.js?t=596753';
-      document.head.appendChild(script);
-  })();
+<!-- Travelpayouts (loads after cookie consent) -->
+<script data-noptimize="1" data-cfasync="false">
+  window.tzLoadTP = function () {
+    if (window.__tzTP) return; window.__tzTP = 1;
+    var script = document.createElement("script");
+    script.async = 1;
+    script.setAttribute("data-cmp-ab","2");
+    script.src = 'https://emrldtp.com/NTk2NzUz.js?t=596753';
+    document.head.appendChild(script);
+  };
 </script>
 <title>Egypt Hostels, Cheap Flights &amp; Tours for Solo Travelers | Traveliaz</title>
 <meta name="description" content="Top-rated hostels in Cairo, Luxor, Aswan and Hurghada from €1 a night, cheap flights to Egypt, and tours with licensed local guides from $15.">
@@ -44,12 +46,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TravelAgency","name":"Traveliaz","url":"https://www.traveliaz.com/","image":"https://images.unsplash.com/photo-1643667996984-fcc69743449d?auto=format&fit=crop&w=1200&h=630&q=75","logo":"https://www.traveliaz.com/assets/brand/apple-touch-icon-180.png","slogan":"The world is yours","description":"Hostel and hotel comparison for solo travelers, plus flights, car rentals and guided tours across Egypt.","areaServed":["Cairo","Alexandria","Hurghada","Sharm El Sheikh","Luxor","Aswan"],"address":{"@type":"PostalAddress","addressLocality":"Cairo","addressCountry":"EG"},"knowsAbout":["Hostels","Hotels","Solo travel","Egypt tours","Flights","Car rental","Group travel"]}
+{"@context": "https://schema.org", "@type": "TravelAgency", "name": "Traveliaz", "url": "https://www.traveliaz.com/", "image": "https://images.unsplash.com/photo-1643667996984-fcc69743449d?auto=format&fit=crop&w=1200&h=630&q=75", "logo": "https://www.traveliaz.com/assets/brand/apple-touch-icon-180.png", "slogan": "The world is yours", "description": "Online travel agency for solo travelers and groups in Egypt: top-rated hostels and hotels, cheap flights, guided tours, car rental, airport transfers and eSIMs.", "areaServed": ["Cairo", "Alexandria", "Hurghada", "Sharm El Sheikh", "Luxor", "Aswan"], "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"}, "knowsAbout": ["Hostels", "Hotels", "Solo travel", "Egypt tours", "Flights", "Car rental", "Airport transfers", "eSIM", "Group travel", "Exhibitions"], "email": "info@traveliaz.com", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": "info@traveliaz.com", "availableLanguage": ["English", "Arabic"]}, {"@type": "ContactPoint", "contactType": "reservations", "email": "bookings@traveliaz.com"}, {"@type": "ContactPoint", "contactType": "sales", "email": "sales@traveliaz.com"}], "sameAs": ["https://www.instagram.com/traveliaaz/"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is Egypt safe for solo travelers?","acceptedAnswer":{"@type":"Answer","text":"Most solo travelers visit Egypt without problems. Stay in well-reviewed central areas, use registered taxis or ride-hailing apps, and book guided experiences for remote sites. Every hostel we list shows its guest rating and number of reviews, so you can see how other travelers rated it."}},
-{"@type":"Question","name":"How does Traveliaz pick recommended hostels?","acceptedAnswer":{"@type":"Answer","text":"We pull listings and guest ratings from Booking.com, Expedia, Hostelworld and other partners, and pick the best-rated properties in each city, weighting places with many reviews from solo travelers."}},
+{"@type":"Question","name":"How does Traveliaz pick recommended hostels?","acceptedAnswer":{"@type":"Answer","text":"We use guest ratings and review counts from Hostelworld, where most solo travelers book, and pick the best-rated properties in each city, weighting places with many reviews from solo travelers."}},
 {"@type":"Question","name":"Do I pay more by booking through Traveliaz?","acceptedAnswer":{"@type":"Answer","text":"No. Stays are booked directly on the partner platform at its listed price. We show the lowest available rate side by side."}},
 {"@type":"Question","name":"Which Egyptian cities do your tours cover?","acceptedAnswer":{"@type":"Answer","text":"Cairo, Alexandria, Hurghada, Sharm El Sheikh, Luxor and Aswan, with licensed guides and small-group or private options."}},
 {"@type":"Question","name":"Can travel agencies and exhibitors work with Traveliaz?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our business desk bundles recommended hotels, flights and car rentals for agencies, corporate groups and trade-exhibition delegations."}}
@@ -329,13 +331,14 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 footer{background:var(--foot);color:var(--foot-muted);padding-block:56px 32px;font-size:.92rem}
 footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
-.foot h4{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
+.foot h4,.foot h2.fh{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--foot-ink)}
 .slogan{color:var(--foot-ink);font:600 1.05rem var(--head);margin-top:14px}
 @media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot > div:first-child{grid-column:1/-1}}
 .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:.8rem}
 .credit{margin-top:8px;font-size:.8rem}
+.legal-links{margin-top:10px;font-size:.82rem}.legal-links a{color:var(--foot-ink);text-decoration:none}.legal-links a:hover{text-decoration:underline}.legal-links .link-btn{color:var(--foot-ink);text-decoration:none;font-size:inherit}
 .credit a{color:var(--foot-ink);font-weight:600;text-decoration:none}
 .credit a:hover{text-decoration:underline}
 
@@ -381,6 +384,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <li><a href="#tours">Things to do</a></li>
       <li><a href="#plan">Car rental</a></li>
       <li><a href="#business">For business</a></li>
+      <li><a href="/community/">Community</a></li>
     </ul>
     <div class="nav-right">
       <div class="cur" role="group" aria-label="Currency for tour prices" title="Currency for tour prices">
@@ -399,7 +403,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <div class="hero-copy">
         <span class="kicker"><svg class="icon" style="width:16px;height:16px"><use href="#i-pin"/></svg>The world is yours.</span>
         <h1 id="hero-title">Egypt hostels, flights &amp; tours for solo travelers</h1>
-        <p>Compare hostels and hotels from Booking.com, Expedia and Hostelworld in one search, then add flights, a car and tours with local guides.</p>
+        <p>Top-rated hostels and hotels, with Hostelworld, Booking.com and Expedia prices one click away. Add flights, a car and tours with local guides.</p>
       </div>
     </div>
     <form class="search" id="search" role="search" aria-label="Search stays, flights, cars and tours" novalidate>
@@ -651,13 +655,23 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       </div>
     </div>
   </section>
+  <section class="block soft" id="join-us" aria-labelledby="join-title" style="padding-block:48px">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:6px"><div><h2 id="join-title">Travel with others, or earn with us</h2><p>Meet solo travelers heading the same way, or recommend Traveliaz and earn on every booking.</p></div></div>
+      <div class="extras">
+        <a class="extra" href="/community/"><span class="ic"><svg class="icon"><use href="#i-group"/></svg></span><span><strong>Solo traveler community</strong><span>Stories, honest reviews, questions and travel buddies</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+        <a class="extra" href="/partners/"><span class="ic"><svg class="icon"><use href="#i-tag"/></svg></span><span><strong>Partner program</strong><span>Earn 10% on tours and 50% of our commission on stays, flights and cars</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
 
   <section class="block" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq">
       <div><h2 id="faq-title" style="font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800">Questions about solo travel in Egypt</h2></div>
       <div>
         <details open><summary>Is Egypt safe for solo travelers?</summary><p>Most solo travelers visit Egypt without problems. Stay in well-reviewed central areas, use registered taxis or ride-hailing apps, and book guided experiences for remote sites. Every hostel we list shows its guest rating and number of reviews, so you can see how other travelers rated it.</p></details>
-        <details><summary>How does Traveliaz pick recommended hostels?</summary><p>We pull listings and guest ratings from Booking.com, Expedia, Hostelworld and other partners, and pick the best-rated properties in each city, weighting places with many reviews from solo travelers.</p></details>
+        <details><summary>How does Traveliaz pick recommended hostels?</summary><p>We use guest ratings and review counts from Hostelworld, where most solo travelers book, and pick the best-rated properties in each city, weighting places with many reviews from solo travelers.</p></details>
         <details><summary>Do I pay more by booking through Traveliaz?</summary><p>No. Stays are booked directly on the partner platform at its listed price. We show the lowest available rate side by side.</p></details>
         <details><summary>Which Egyptian cities do your tours cover?</summary><p>Cairo, Alexandria, Hurghada, Sharm El Sheikh, Luxor and Aswan, with licensed guides and small-group or private options.</p></details>
         <details><summary>Can travel agencies and exhibitors work with Traveliaz?</summary><p>Yes. Our business desk bundles recommended hotels, flights and car rentals for agencies, corporate groups and trade-exhibition delegations.</p></details>
@@ -672,13 +686,14 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <div>
         <a class="logo" href="#top" aria-label="Traveliaz home"><svg viewBox="28 32 372 92" aria-hidden="true" style="height:44px;width:auto"><use href="#logo-h"/></svg></a>
         <p class="slogan">The world is yours.</p>
-        <p style="margin-top:6px;max-width:36ch">Stays, flights, cars and tours, compared in one place. Based in Cairo.</p>
+        <p style="margin-top:6px;max-width:36ch">Egypt&#x27;s online travel agency for solo travelers and groups. Stays, flights, tours, cars and eSIMs in one place. Based in Cairo.</p>
       </div>
-      <div><h4>Egypt city guides</h4><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
-      <div><h4>Things to do</h4><ul><li><a href="#tours" data-tour-city="cairo">Giza Pyramids tours</a></li><li><a href="#tours" data-tour-city="luxor">Luxor balloon rides</a></li><li><a href="#tours" data-tour-city="hurghada">Red Sea snorkeling</a></li><li><a href="#tours" data-tour-city="aswan">Abu Simbel trips</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="#business">For business</a></li><li><a href="#business">Exhibitions</a></li><li><a href="#faq">Help</a></li></ul></div>
+      <div><h2 class="fh">Egypt city guides</h2><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
+      <div><h2 class="fh">Things to do</h2><ul><li><a href="#tours" data-tour-city="cairo">Giza Pyramids tours</a></li><li><a href="#tours" data-tour-city="luxor">Luxor balloon rides</a></li><li><a href="#tours" data-tour-city="hurghada">Red Sea snorkeling</a></li><li><a href="#tours" data-tour-city="aswan">Abu Simbel trips</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Traveliaz</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/community/">Solo traveler community</a></li><li><a href="/partners/">Partner program</a></li><li><a href="#business">For business</a></li><li><a href="#business">Exhibitions</a></li><li><a href="#faq">Help</a></li></ul></div>
     </div>
-    <p class="legal">© 2017–2026 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, November 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, December 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal-links"><a href="/terms/">Terms of use and booking</a> · <a href="/privacy/">Privacy policy</a> · <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
     <p class="credit">Website designed by <a href="https://egowebservices.com/" target="_blank" rel="noopener">EGO Web Services LLC</a></p>
   </div>
 </footer>
@@ -764,7 +779,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     aswan:"A felucca on the Nile at Aswan", hurghada:"Red Sea coral reef", sharm:"Naama Bay, Sharm El Sheikh",
     alexandria:"Qaitbay Citadel, Alexandria", flights:"View from a plane window", cars:"Desert road in Egypt", b2b:"Exhibition hall"};
 
-  const RATE = 54;   /* USD→EGP, Central Bank of Egypt sell rate 54.01 on 6 Nov 2026 */
+  const RATE = 54;   /* USD→EGP, Central Bank of Egypt sell rate 54.40 on 15 Dec 2026 */
   const CITIES = {
     cairo:{name:"Cairo",hw:"cairo",line:"Pyramids at sunrise, the Grand Egyptian Museum and late-night koshary downtown. Stay near Tahrir for easy metro access.",
       tours:[["Giza Pyramids sunrise with an Egyptologist","5h","Small group",45,"1600520611035-84157ad4084d","Giza Pyramids tour"],["Old Cairo & Khan el-Khalili food walk","4h","Max 8",30,"1710211288826-b7df3ab71588","Cairo food tour"],["Grand Egyptian Museum guided visit","3h","Small group",40,"1771142899929-b54d19ab97da","Grand Egyptian Museum"]]},
@@ -1020,6 +1035,18 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   const closeTour = () => { const d = $("#tour-dlg"); if (d.close) d.close(); else d.removeAttribute("open"); };
   $("#t-close").addEventListener("click", closeTour); $("#t-ok").addEventListener("click", closeTour);
   $("#tour-dlg").addEventListener("click", ev => { if (ev.target === ev.currentTarget) closeTour(); });
+  /* Sends a lead. FormSubmit can take up to a minute to answer, so after 6 s the visitor is told it is on its way while delivery finishes in the background. */
+  function sendLead(payload){
+    return new Promise((resolve, reject) => {
+      let settled = false;
+      const lateFail = () => toast(`Your request may not have reached us. Please email ${FORM_EMAIL}.`);
+      const timer = setTimeout(() => { if (!settled) { settled = true; resolve(); } }, 6000);
+      fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+        .then(r => r.json().catch(() => ({})).then(j => r.ok && String(j.success) !== "false"))
+        .then(ok => { if (!settled) { settled = true; clearTimeout(timer); ok ? resolve() : reject(new Error("not sent")); } else if (!ok) lateFail(); })
+        .catch(() => { if (!settled) { settled = true; clearTimeout(timer); reject(new Error("network")); } else lateFail(); });
+    });
+  }
   $("#tour-form").addEventListener("submit", ev => {
     ev.preventDefault();
     const name = $("#t-name").value.trim(), em = $("#t-email").value.trim(), st = $("#t-status"), btn = $("#t-send");
@@ -1027,13 +1054,12 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if ($("#t-hp").value) return;
     if (!name || !/^\S+@\S+\.\S+$/.test(em)) { st.textContent = "Add your name and a valid email so we can confirm your tour."; (!name ? $("#t-name") : $("#t-email")).focus(); return; }
     const f = findTour(curTour), date = $("#t-date").value || "flexible", pax = $("#t-pax").value;
-    const payload = { tour: curTour, city: f ? CITIES[f.k].name : "-", price_from_usd: f ? f.e[3] : "-", date, travelers: pax, name, email: em, whatsapp: $("#t-phone").value.trim() || "-", notes: $("#t-note").value.trim() || "-", page: location.pathname,
+    const payload = { tour: curTour, city: f ? CITIES[f.k].name : "-", price_from_usd: f ? f.e[3] : "-", date, travelers: pax, name, email: em, whatsapp: $("#t-phone").value.trim() || "-", notes: $("#t-note").value.trim() || "-", page: location.pathname, partner: (window.tzRef && tzRef.code()) || "-",
       _subject: `Tour request: ${curTour} · ${date} · ${pax} pax`, _replyto: em, _template: "table", _captcha: "false" };
     btn.disabled = true; btn.textContent = "Sending…"; st.textContent = "Sending your request…";
-    fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
-      .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok && String(j.success) !== "false" })))
-      .then(({ ok }) => {
-        if (!ok) throw new Error("not sent");
+    sendLead(payload)
+      .then(() => {
+        if (window.tzRef) tzRef.lead("tour_request", { tour: curTour, city: payload.city, date, travelers: pax }, f ? f.e[3] * (parseInt(pax, 10) || 1) : null);
         track("generate_lead", { lead_type: "tour", tour: curTour, value: f ? f.e[3] * (parseInt(pax, 10) || 1) : undefined, currency: "USD" });
         $("#t-done-line").textContent = `Thanks ${name}. We'll email ${em} within one business day to confirm ${curTour}.`;
         $("#tour-form").hidden = true; $("#t-done").hidden = false; st.hidden = true;
@@ -1049,13 +1075,12 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if ($("#b-hp").value) return;
     if (!name || !/^\S+@\S+\.\S+$/.test(em)) { ok.textContent = "Add your name and a valid email so we can reply."; (!name ? $("#b-name") : $("#b-email")).focus(); return; }
     const services = ["s-hotel","s-flight","s-car","s-tour"].filter(id => $("#" + id).checked).map(id => $("label[for=" + id + "]").textContent.trim());
-    const payload = { name, email: em, company: co || "-", group_size: $("#b-size").value, services: services.join(", ") || "-", message: $("#b-msg").value.trim() || "-",
+    const payload = { name, email: em, company: co || "-", group_size: $("#b-size").value, services: services.join(", ") || "-", message: $("#b-msg").value.trim() || "-", partner: (window.tzRef && tzRef.code()) || "-",
       _subject: `Traveliaz request from ${name}`, _replyto: em, _template: "table", _captcha: "false" };
     btn.disabled = true; btn.textContent = "Sending…"; ok.textContent = "Sending your request…";
-    fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
-      .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok && String(j.success) !== "false", j })))
-      .then(({ ok: sent }) => {
-        if (!sent) throw new Error("not sent");
+    sendLead(payload)
+      .then(() => {
+        if (window.tzRef) tzRef.lead("business_lead", { company: co || "-", group_size: payload.group_size, services: payload.services });
         track("generate_lead", { lead_type: "business", group_size: payload.group_size, services: payload.services });
         ok.textContent = `Thanks ${name}. Your request is in. We reply to ${em} within one business day.`;
         ["b-name","b-co","b-email","b-msg"].forEach(id => $("#" + id).value = "");
@@ -1069,5 +1094,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   if (qt) { const f = findTour(qt); if (f) { tourCity = f.k; renderTours(); setTimeout(() => { $("#tours").scrollIntoView(); openTour(qt); }, 300); } }
 })();
 </script>
+<script src="/assets/ref.js" defer></script>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>

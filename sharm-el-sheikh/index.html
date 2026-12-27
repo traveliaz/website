@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});try{if(localStorage.getItem("tz_consent")==="all")gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"})}catch(e){}</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -15,15 +16,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png">
 <link rel="preconnect" href="https://images.unsplash.com">
 <meta name="theme-color" content="#E8075B">
-<!-- Travelpayouts -->
-<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
-  (function () {
-      var script = document.createElement("script");
-      script.async = 1;
-      script.setAttribute("data-cmp-ab","2");
-      script.src = 'https://emrldtp.com/NTk2NzUz.js?t=596753';
-      document.head.appendChild(script);
-  })();
+<!-- Travelpayouts (loads after cookie consent) -->
+<script data-noptimize="1" data-cfasync="false">
+  window.tzLoadTP = function () {
+    if (window.__tzTP) return; window.__tzTP = 1;
+    var script = document.createElement("script");
+    script.async = 1;
+    script.setAttribute("data-cmp-ab","2");
+    script.src = 'https://emrldtp.com/NTk2NzUz.js?t=596753';
+    document.head.appendChild(script);
+  };
 </script>
 <title>Sharm El Sheikh Hostels, Ras Mohammed &amp; Sinai Trips | Traveliaz</title>
 <meta name="description" content="Budget stays in Sharm El Sheikh, Ras Mohammed snorkel trips, the Mount Sinai sunrise hike and flights to Sharm. A guide for solo travelers.">
@@ -302,13 +304,14 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 footer{background:var(--foot);color:var(--foot-muted);padding-block:56px 32px;font-size:.92rem}
 footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
-.foot h4{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
+.foot h4,.foot h2.fh{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--foot-ink)}
 .slogan{color:var(--foot-ink);font:600 1.05rem var(--head);margin-top:14px}
 @media (max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot > div:first-child{grid-column:1/-1}}
 .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-top:18px;font-size:.8rem}
 .credit{margin-top:8px;font-size:.8rem}
+.legal-links{margin-top:10px;font-size:.82rem}.legal-links a{color:var(--foot-ink);text-decoration:none}.legal-links a:hover{text-decoration:underline}.legal-links .link-btn{color:var(--foot-ink);text-decoration:none;font-size:inherit}
 .credit a{color:var(--foot-ink);font-weight:600;text-decoration:none}
 .credit a:hover{text-decoration:underline}
 
@@ -376,6 +379,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <li><a href="/#tours">Things to do</a></li>
       <li><a href="/#plan">Car rental</a></li>
       <li><a href="/#business">For business</a></li>
+      <li><a href="/community/">Community</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-ghost" href="#faq">Help</a>
@@ -468,20 +472,23 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="/" aria-label="Traveliaz home"><svg viewBox="28 32 372 92" aria-hidden="true" style="height:44px;width:auto"><use href="/#logo-h"/></svg></a>
+        <a class="logo" href="/" aria-label="Traveliaz home"><svg viewBox="28 32 372 92" aria-hidden="true" style="height:44px;width:auto"><use href="#logo-h"/></svg></a>
         <p class="slogan">The world is yours.</p>
-        <p style="margin-top:6px;max-width:36ch">Stays, flights, cars and tours, compared in one place. Based in Cairo.</p>
+        <p style="margin-top:6px;max-width:36ch">Egypt&#x27;s online travel agency for solo travelers and groups. Stays, flights, tours, cars and eSIMs in one place. Based in Cairo.</p>
       </div>
-      <div><h4>Egypt city guides</h4><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
-      <div><h4>Things to do</h4><ul><li><a href="/#tours">Giza Pyramids tours</a></li><li><a href="/#tours">Luxor balloon rides</a></li><li><a href="/#tours">Red Sea snorkeling</a></li><li><a href="/#tours">Abu Simbel trips</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/#business">For business</a></li><li><a href="/#business">Exhibitions</a></li><li><a href="/#faq">Help</a></li></ul></div>
+      <div><h2 class="fh">Egypt city guides</h2><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
+      <div><h2 class="fh">Things to do</h2><ul><li><a href="/#tours">Giza Pyramids tours</a></li><li><a href="/#tours">Luxor balloon rides</a></li><li><a href="/#tours">Red Sea snorkeling</a></li><li><a href="/#tours">Abu Simbel trips</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Traveliaz</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/community/">Solo traveler community</a></li><li><a href="/partners/">Partner program</a></li><li><a href="/#business">For business</a></li><li><a href="/#business">Exhibitions</a></li><li><a href="/#faq">Help</a></li></ul></div>
     </div>
-    <p class="legal">© 2017–2026 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, DiscoverCars, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, November 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, December 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal-links"><a href="/terms/">Terms of use and booking</a> · <a href="/privacy/">Privacy policy</a> · <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
     <p class="credit">Website designed by <a href="https://egowebservices.com/" target="_blank" rel="noopener">EGO Web Services LLC</a></p>
   </div>
 </footer>
 <script>
   document.getElementById("burger").addEventListener("click", function(){ var o = document.getElementById("menu").classList.toggle("open"); this.setAttribute("aria-expanded", o); });
 </script>
+<script src="/assets/ref.js" defer></script>
+<script src="/assets/consent.js" defer></script>
 </body>
 </html>
