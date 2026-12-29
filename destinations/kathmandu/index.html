@@ -35,11 +35,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.traveliaz.com/destinations/kathmandu/">
 <meta property="og:site_name" content="Traveliaz">
-<meta property="og:image" content="https://images.unsplash.com/photo-1643667996984-fcc69743449d?auto=format&fit=crop&w=1200&h=630&q=75">
+<meta property="og:image" content="https://images.unsplash.com/photo-1592285896110-8d88b5b3a5d8?auto=format&fit=crop&w=1200&h=630&q=75">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1643667996984-fcc69743449d?auto=format&fit=crop&w=1200&h=630&q=75">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1592285896110-8d88b5b3a5d8?auto=format&fit=crop&w=1200&h=630&q=75">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "name": "Kathmandu", "url": "https://www.traveliaz.com/destinations/kathmandu/", "description": "Solo travel guide to Kathmandu, Nepal: where to stay, top things to do, the best time to go, plus hostels, hotels, flights and tours.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Traveliaz", "url": "https://www.traveliaz.com/"}}
 </script>
@@ -335,6 +335,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .more-cities a:hover{border-color:var(--pink);color:var(--pink)}
 .card .free{font-size:.82rem;color:var(--ok);font-weight:600;margin-top:6px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
 </style>
 <style>
 /* tour booking dialog */
@@ -621,7 +622,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .smart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 @media (max-width:900px){.smart-grid{grid-template-columns:minmax(0,1fr)}}
 .g-oc{background:linear-gradient(135deg,#0b5a8a,#18a3c9)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
+.dest.ph{background-image:linear-gradient(180deg,rgba(15,8,20,.05) 25%,rgba(15,8,20,.78)),var(--img);background-size:cover;background-position:center;min-height:170px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.dest.ph:hover{filter:none;background-size:cover;transform:translateY(-2px);transition:transform .2s}
+.dest-hero.ph{background-image:linear-gradient(100deg,rgba(15,8,20,.82),rgba(15,8,20,.35) 70%,rgba(15,8,20,.15)),var(--img);background-size:cover;background-position:center;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.dest-hero.ph .pills span{background:rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+@media (max-width:600px){.dest-hero.ph{min-height:300px}}
 </style>
 </head>
 <body>
@@ -675,7 +680,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 <main id="top">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/destinations/">Destinations</a> / <span aria-current="page">Kathmandu</span></nav>
-    <section class="dest-hero g-as" aria-labelledby="d-title">
+    <section class="dest-hero g-as ph" style="--img:url('https://images.unsplash.com/photo-1592285896110-8d88b5b3a5d8?auto=format&fit=crop&w=1600&q=70')" aria-labelledby="d-title">
       <h1 id="d-title">Kathmandu for solo travelers</h1>
       <p>Ancient squares, prayer flags and the starting point for treks in the Himalaya.</p>
       <div class="pills"><span>Nepal</span><span>Best: October to November and March to April</span><span>Budget: $</span></div>
