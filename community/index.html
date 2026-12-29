@@ -96,14 +96,14 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 .logo{display:block;flex:none;color:var(--ink);line-height:0}
 .logo svg{height:40px;width:auto}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:10px}
+.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 10px;border-radius:10px;white-space:nowrap}
 .menu a:hover{color:var(--ink);background:var(--soft)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .cur{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .cur button{border:0;background:transparent;padding:7px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
 .cur button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .burger{display:none;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:8px;cursor:pointer}
-@media (max-width:980px){
+@media (max-width:1180px){
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   .menu.open{display:flex}
   .burger{display:inline-flex}
@@ -299,7 +299,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 /* footer */
 footer{background:var(--foot);color:var(--foot-muted);padding-block:56px 32px;font-size:.92rem}
 footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.foot{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:24px}
 .foot h4,.foot h2.fh{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--foot-ink)}
@@ -445,6 +445,12 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .bubble time{display:block;font-size:.72rem;opacity:.7;margin-top:2px}
 .send{display:flex;gap:8px;align-items:flex-end}
 .send textarea{flex:1;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);resize:none;min-width:0}
+
+.review-extra{display:grid;gap:10px}
+.review-extra small{color:var(--muted);font-weight:500}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.92rem}
+.check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--pink)}
+.solo-f{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink);font-size:.78rem;font-weight:700}
 </style>
 </head>
 <body>
@@ -482,10 +488,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     <ul class="menu" id="menu">
       <li><a href="/#stays">Stays</a></li>
       <li><a href="/flights/">Flights</a></li>
+      <li><a href="/destinations/">Destinations</a></li>
       <li><a href="/#tours">Things to do</a></li>
-      <li><a href="/#plan">Car rental</a></li>
       <li><a href="/#business">For business</a></li>
       <li><a href="/community/" aria-current="page">Community</a></li>
+      <li><a href="/trip-planner/">Trip planner</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-ghost" href="/#faq">Help</a>
@@ -584,6 +591,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
         <span class="star-pick" role="radiogroup" aria-label="Rating out of 5" id="star-pick"></span>
       </label>
     </div>
+    <div class="review-extra" id="review-extra" hidden>
+      <label>Place you're reviewing <small>(optional)</small><input id="p-place" maxlength="80" list="place-list" placeholder="Meramees Hostel"></label>
+      <datalist id="place-list"><option value="Meramees Hostel"><option value="Freedom Hostel"><option value="Villa Layla"><option value="Happy Land Hotel"><option value="New Everest Hostel"><option value="Al Salam Camp"><option value="Go Inn Backpackers"><option value="David Hostel"><option value="Bedcoin Hostel"><option value="Sea Waves Hotel"><option value="Oonas Dive Club"><option value="Ithaka Raml Hostel"></datalist>
+      <label class="check"><input type="checkbox" id="p-solo-f"> I'm a woman travelling solo and I'd recommend this place to other women</label>
+    </div>
     <div class="two" id="dates-wrap" hidden>
       <label>From<input type="date" id="p-from"></label>
       <label>To<input type="date" id="p-to"></label>
@@ -633,9 +645,10 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       </div>
       <div><h2 class="fh">Egypt city guides</h2><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
       <div><h2 class="fh">Things to do</h2><ul><li><a href="/#tours">Giza Pyramids tours</a></li><li><a href="/#tours">Luxor balloon rides</a></li><li><a href="/#tours">Red Sea snorkeling</a></li><li><a href="/#tours">Abu Simbel trips</a></li></ul></div>
+      <div><h2 class="fh">Plan smarter</h2><ul><li><a href="/trip-planner/">Trip planner</a></li><li><a href="/fair-prices/">Fair prices &amp; scams</a></li><li><a href="/group-tours/">Group tours</a></li><li><a href="/arrival-kit/">Arrival kit</a></li><li><a href="/destinations/">Destinations worldwide</a></li><li><a href="/#plan">Car rental</a></li></ul></div>
       <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Traveliaz</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/community/">Solo traveler community</a></li><li><a href="/partners/">Partner program</a></li><li><a href="/#business">For business</a></li><li><a href="/#business">Exhibitions</a></li><li><a href="/#faq">Help</a></li></ul></div>
     </div>
-    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, December 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Prices in EGP use reference rates of 54 EGP per USD and 58 EGP per EUR (Central Bank of Egypt, December 2026); hostel prices are converted from Hostelworld's euro rates. Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
     <p class="legal-links"><a href="/terms/">Terms of use and booking</a> · <a href="/privacy/">Privacy policy</a> · <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
     <p class="credit">Website designed by <a href="https://egowebservices.com/" target="_blank" rel="noopener">EGO Web Services LLC</a></p>
   </div>
@@ -692,7 +705,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   const profileCache = new Map();
 
   // ---------- Auth ----------
-  const redirectTo = location.origin + "/community/";
+  const nextPath = (new URLSearchParams(location.search).get("next") || "").trim();
+  const redirectTo = location.origin + (/^\/[a-z0-9\-\/]*$/.test(nextPath) ? nextPath : "/community/");
   $("#g-in").addEventListener("click", async () => {
     track("community_sign_in", { method: "google" });
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
@@ -778,7 +792,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   async function renderPosts(reset) {
     const box = $("#posts");
     if (reset) { offset = 0; box.replaceChildren(el("p", "empty", "Loading posts…")); }
-    let q = sb.from("posts").select("id,kind,city,title,body,rating,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").order("created_at", { ascending: false }).range(offset, offset + PAGE - 1);
+    let q = sb.from("posts").select("id,kind,city,title,body,rating,place,solo_female_ok,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").order("created_at", { ascending: false }).range(offset, offset + PAGE - 1);
     if (filterKind) q = q.eq("kind", filterKind);
     if (filterCity) q = q.eq("city", filterCity);
     const { data, error } = await q;
@@ -799,7 +813,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     who.append(el("span", "sub", [p.author && p.author.country, CITIES[p.city], ago(p.created_at)].filter(Boolean).join(" · ")));
     head.append(who, el("span", "tag k-" + p.kind, KINDS[p.kind]));
     a.append(head, el("h3", null, p.title));
-    if (p.kind === "review" && p.rating) { const s = el("div", "facts-line"); const st = el("span", "stars", "★".repeat(p.rating) + "☆".repeat(5 - p.rating)); st.setAttribute("aria-label", `Rated ${p.rating} out of 5`); s.append(st); a.append(s); }
+    if (p.kind === "review" && p.rating) { const s = el("div", "facts-line"); const st = el("span", "stars", "★".repeat(p.rating) + "☆".repeat(5 - p.rating)); st.setAttribute("aria-label", `Rated ${p.rating} out of 5`); s.append(st); if (p.place) s.append(el("span", null, p.place)); if (p.solo_female_ok) s.append(el("span", "solo-f", "Recommended by a solo woman traveler")); a.append(s); }
     if (p.kind === "buddy" && (p.travel_from || p.travel_to)) a.append(el("div", "facts-line", "Dates: " + [p.travel_from && fmtDate(p.travel_from), p.travel_to && fmtDate(p.travel_to)].filter(Boolean).join(" – ")));
     const t = el("p", "text" + (p.body.length > 420 ? " clip" : ""), p.body); a.append(t);
     const acts = el("div", "post-actions");
@@ -878,7 +892,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   function setRating(n) { curRating = n; [...sp.children].forEach((b, i) => { b.classList.toggle("on", i < n); b.setAttribute("aria-checked", i === n - 1); }); }
   function setKind(k) {
     curKind = k; [...kp.children].forEach(b => b.setAttribute("aria-checked", b.dataset.k === k));
-    $("#rate-wrap").hidden = k !== "review"; $("#dates-wrap").hidden = k !== "buddy";
+    $("#rate-wrap").hidden = k !== "review"; $("#review-extra").hidden = k !== "review"; $("#dates-wrap").hidden = k !== "buddy";
     $("#p-title").placeholder = PH[k][0]; $("#p-body").placeholder = PH[k][1];
   }
   function openCompose(k) {
@@ -896,14 +910,14 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if (body.length < 10) { say("Write a little more (at least 10 characters)."); return $("#p-body").focus(); }
     if (curKind === "review" && !curRating) return say("Choose a rating from 1 to 5 stars.");
     const row = { kind: curKind, city: $("#p-city").value, title, body };
-    if (curKind === "review") row.rating = curRating;
+    if (curKind === "review") { row.rating = curRating; const pl = $("#p-place").value.trim(); if (pl) row.place = pl.slice(0, 80); row.solo_female_ok = $("#p-solo-f").checked; }
     if (curKind === "buddy") { row.travel_from = $("#p-from").value || null; row.travel_to = $("#p-to").value || null; if (row.travel_from && row.travel_to && row.travel_to < row.travel_from) return say("The end date is before the start date."); }
     const b = $("#p-send"); b.disabled = true; b.textContent = "Posting…";
     const { error } = await sb.from("posts").insert(row);
     b.disabled = false; b.textContent = "Post";
     if (error) return say(friendly(error));
     track("community_post", { kind: curKind, city: row.city });
-    $("#p-title").value = ""; $("#p-body").value = ""; $("#p-from").value = ""; $("#p-to").value = "";
+    $("#p-title").value = ""; $("#p-body").value = ""; $("#p-from").value = ""; $("#p-to").value = ""; $("#p-place").value = ""; $("#p-solo-f").checked = false;
     closeDlg($("#compose-dlg")); toast("Posted. Thanks for sharing!");
     filterKind = ""; filterCity = ""; $("#city-filter").value = ""; document.querySelectorAll("#kind-chips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.kind === ""));
     renderPosts(true); $("#feed").scrollIntoView({ behavior: "smooth" });
@@ -987,7 +1001,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   // Deep link to a post (#post-123): show it on top
   async function showLinkedPost() {
     const m = location.hash.match(/^#post-(\d+)$/); if (!m) return;
-    const { data } = await sb.from("posts").select("id,kind,city,title,body,rating,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").eq("id", m[1]).maybeSingle();
+    const { data } = await sb.from("posts").select("id,kind,city,title,body,rating,place,solo_female_ok,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").eq("id", m[1]).maybeSingle();
     if (!data) return;
     const c = postCard(data); c.style.borderColor = "var(--pink)"; $("#posts").prepend(c); c.scrollIntoView({ behavior: "smooth", block: "center" });
   }
