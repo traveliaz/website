@@ -335,6 +335,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .more-cities a:hover{border-color:var(--pink);color:var(--pink)}
 .card .free{font-size:.82rem;color:var(--ok);font-weight:600;margin-top:6px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
 </style>
 <style>
 /* tour booking dialog */
@@ -621,7 +622,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .smart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 @media (max-width:900px){.smart-grid{grid-template-columns:minmax(0,1fr)}}
 .g-oc{background:linear-gradient(135deg,#0b5a8a,#18a3c9)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
+.dest.ph{background-image:linear-gradient(180deg,rgba(15,8,20,.05) 25%,rgba(15,8,20,.78)),var(--img);background-size:cover;background-position:center;min-height:170px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.dest.ph:hover{filter:none;background-size:cover;transform:translateY(-2px);transition:transform .2s}
+.dest-hero.ph{background-image:linear-gradient(100deg,rgba(15,8,20,.82),rgba(15,8,20,.35) 70%,rgba(15,8,20,.15)),var(--img);background-size:cover;background-position:center;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.dest-hero.ph .pills span{background:rgba(255,255,255,.22);backdrop-filter:blur(4px)}
+@media (max-width:600px){.dest-hero.ph{min-height:300px}}
 </style>
 </head>
 <body>
@@ -682,111 +687,111 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     <section class="region" aria-labelledby="r-cty">
       <h2 id="r-cty">Country guides</h2>
       <div class="dest-grid">
-        <a class="dest g-af" href="/destinations/egypt/"><strong>Egypt</strong><span>6 cities · $</span></a>
-        <a class="dest g-me" href="/destinations/turkey/"><strong>Turkey</strong><span>2 cities · $$</span></a>
-        <a class="dest g-me" href="/destinations/united-arab-emirates/"><strong>United Arab Emirates</strong><span>2 cities · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/italy/"><strong>Italy</strong><span>2 cities · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/spain/"><strong>Spain</strong><span>2 cities · $$</span></a>
-        <a class="dest g-eu" href="/destinations/portugal/"><strong>Portugal</strong><span>2 cities · $$</span></a>
-        <a class="dest g-as" href="/destinations/thailand/"><strong>Thailand</strong><span>2 cities · $</span></a>
-        <a class="dest g-as" href="/destinations/vietnam/"><strong>Vietnam</strong><span>2 cities · $</span></a>
-        <a class="dest g-as" href="/destinations/japan/"><strong>Japan</strong><span>2 cities · $$$</span></a>
-        <a class="dest g-af" href="/destinations/morocco/"><strong>Morocco</strong><span>2 cities · $$</span></a>
-        <a class="dest g-am" href="/destinations/mexico/"><strong>Mexico</strong><span>2 cities · $$</span></a>
-        <a class="dest g-oc" href="/destinations/australia/"><strong>Australia</strong><span>2 cities · $$$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1600520611035-84157ad4084d?auto=format&fit=crop&w=640&q=70')" href="/destinations/egypt/"><strong>Egypt</strong><span>6 cities · $</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1623621534850-d325a1980c7e?auto=format&fit=crop&w=640&q=70')" href="/destinations/turkey/"><strong>Turkey</strong><span>2 cities · $$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=640&q=70')" href="/destinations/united-arab-emirates/"><strong>United Arab Emirates</strong><span>2 cities · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1498307833015-e7b400441eb8?auto=format&fit=crop&w=640&q=70')" href="/destinations/italy/"><strong>Italy</strong><span>2 cities · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1559564477-6e8582270002?auto=format&fit=crop&w=640&q=70')" href="/destinations/spain/"><strong>Spain</strong><span>2 cities · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=640&q=70')" href="/destinations/portugal/"><strong>Portugal</strong><span>2 cities · $$</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&w=640&q=70')" href="/destinations/thailand/"><strong>Thailand</strong><span>2 cities · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1643029891412-92f9a81a8c16?auto=format&fit=crop&w=640&q=70')" href="/destinations/vietnam/"><strong>Vietnam</strong><span>2 cities · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=640&q=70')" href="/destinations/japan/"><strong>Japan</strong><span>2 cities · $$$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1510952267577-fc96d5ca660a?auto=format&fit=crop&w=640&q=70')" href="/destinations/morocco/"><strong>Morocco</strong><span>2 cities · $$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1561577101-aa749bffbb70?auto=format&fit=crop&w=640&q=70')" href="/destinations/mexico/"><strong>Mexico</strong><span>2 cities · $$</span></a>
+        <a class="dest g-oc ph" style="--img:url('https://images.unsplash.com/photo-1597131987104-9ca2013c9cdc?auto=format&fit=crop&w=640&q=70')" href="/destinations/australia/"><strong>Australia</strong><span>2 cities · $$$</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-egy">
       <h2 id="r-egy">Egypt</h2>
       <div class="dest-grid">
-        <a class="dest g-af" href="/cairo/"><strong>Cairo</strong><span>Egypt</span></a>
-        <a class="dest g-af" href="/luxor/"><strong>Luxor</strong><span>Egypt</span></a>
-        <a class="dest g-af" href="/aswan/"><strong>Aswan</strong><span>Egypt</span></a>
-        <a class="dest g-af" href="/hurghada/"><strong>Hurghada</strong><span>Egypt</span></a>
-        <a class="dest g-af" href="/sharm-el-sheikh/"><strong>Sharm El Sheikh</strong><span>Egypt</span></a>
-        <a class="dest g-af" href="/alexandria/"><strong>Alexandria</strong><span>Egypt</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1626692880062-35c360fb6afc?auto=format&fit=crop&w=640&q=70')" href="/cairo/"><strong>Cairo</strong><span>Egypt</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1685616075808-04bb9db4ea1c?auto=format&fit=crop&w=640&q=70')" href="/luxor/"><strong>Luxor</strong><span>Egypt</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1684100096410-fd39cdff91a3?auto=format&fit=crop&w=640&q=70')" href="/aswan/"><strong>Aswan</strong><span>Egypt</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1692285736030-03fb3ba9cd18?auto=format&fit=crop&w=640&q=70')" href="/hurghada/"><strong>Hurghada</strong><span>Egypt</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1669544553496-252ed4e9573d?auto=format&fit=crop&w=640&q=70')" href="/sharm-el-sheikh/"><strong>Sharm El Sheikh</strong><span>Egypt</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1633624646814-3a61ed3e2847?auto=format&fit=crop&w=640&q=70')" href="/alexandria/"><strong>Alexandria</strong><span>Egypt</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-midd">
       <h2 id="r-midd">Middle East</h2>
       <div class="dest-grid">
-        <a class="dest g-me" href="/destinations/dubai/"><strong>Dubai</strong><span>United Arab Emirates · $$$</span></a>
-        <a class="dest g-me" href="/destinations/amman-petra/"><strong>Amman &amp; Petra</strong><span>Jordan · $$</span></a>
-        <a class="dest g-me" href="/destinations/istanbul/"><strong>Istanbul</strong><span>Turkey · $$</span></a>
-        <a class="dest g-me" href="/destinations/muscat/"><strong>Muscat</strong><span>Oman · $$$</span></a>
-        <a class="dest g-me" href="/destinations/doha/"><strong>Doha</strong><span>Qatar · $$$</span></a>
-        <a class="dest g-me" href="/destinations/abu-dhabi/"><strong>Abu Dhabi</strong><span>United Arab Emirates · $$$</span></a>
-        <a class="dest g-me" href="/destinations/cappadocia/"><strong>Cappadocia</strong><span>Turkey · $$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=640&q=70')" href="/destinations/dubai/"><strong>Dubai</strong><span>United Arab Emirates · $$$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1615811648503-479d06197ff3?auto=format&fit=crop&w=640&q=70')" href="/destinations/amman-petra/"><strong>Amman &amp; Petra</strong><span>Jordan · $$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1623439844752-524658b16ce6?auto=format&fit=crop&w=640&q=70')" href="/destinations/istanbul/"><strong>Istanbul</strong><span>Turkey · $$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1700919816978-82de9d9474f4?auto=format&fit=crop&w=640&q=70')" href="/destinations/muscat/"><strong>Muscat</strong><span>Oman · $$$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1700901742651-6b353164caf3?auto=format&fit=crop&w=640&q=70')" href="/destinations/doha/"><strong>Doha</strong><span>Qatar · $$$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1512970648279-ff3398568f77?auto=format&fit=crop&w=640&q=70')" href="/destinations/abu-dhabi/"><strong>Abu Dhabi</strong><span>United Arab Emirates · $$$</span></a>
+        <a class="dest g-me ph" style="--img:url('https://images.unsplash.com/photo-1680469814298-9a1220de2cf2?auto=format&fit=crop&w=640&q=70')" href="/destinations/cappadocia/"><strong>Cappadocia</strong><span>Turkey · $$</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-euro">
       <h2 id="r-euro">Europe</h2>
       <div class="dest-grid">
-        <a class="dest g-eu" href="/destinations/rome/"><strong>Rome</strong><span>Italy · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/barcelona/"><strong>Barcelona</strong><span>Spain · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/paris/"><strong>Paris</strong><span>France · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/athens/"><strong>Athens</strong><span>Greece · $$</span></a>
-        <a class="dest g-eu" href="/destinations/lisbon/"><strong>Lisbon</strong><span>Portugal · $$</span></a>
-        <a class="dest g-eu" href="/destinations/london/"><strong>London</strong><span>United Kingdom · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/amsterdam/"><strong>Amsterdam</strong><span>Netherlands · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/berlin/"><strong>Berlin</strong><span>Germany · $$</span></a>
-        <a class="dest g-eu" href="/destinations/prague/"><strong>Prague</strong><span>Czech Republic · $$</span></a>
-        <a class="dest g-eu" href="/destinations/budapest/"><strong>Budapest</strong><span>Hungary · $$</span></a>
-        <a class="dest g-eu" href="/destinations/madrid/"><strong>Madrid</strong><span>Spain · $$</span></a>
-        <a class="dest g-eu" href="/destinations/porto/"><strong>Porto</strong><span>Portugal · $$</span></a>
-        <a class="dest g-eu" href="/destinations/florence/"><strong>Florence</strong><span>Italy · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/dubrovnik/"><strong>Dubrovnik</strong><span>Croatia · $$$</span></a>
-        <a class="dest g-eu" href="/destinations/tbilisi/"><strong>Tbilisi</strong><span>Georgia · $</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=640&q=70')" href="/destinations/rome/"><strong>Rome</strong><span>Italy · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1578912996078-305d92249aa6?auto=format&fit=crop&w=640&q=70')" href="/destinations/barcelona/"><strong>Barcelona</strong><span>Spain · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=640&q=70')" href="/destinations/paris/"><strong>Paris</strong><span>France · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=640&q=70')" href="/destinations/athens/"><strong>Athens</strong><span>Greece · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1501927023255-9063be98970c?auto=format&fit=crop&w=640&q=70')" href="/destinations/lisbon/"><strong>Lisbon</strong><span>Portugal · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=640&q=70')" href="/destinations/london/"><strong>London</strong><span>United Kingdom · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1584003564911-a7a321c84e1c?auto=format&fit=crop&w=640&q=70')" href="/destinations/amsterdam/"><strong>Amsterdam</strong><span>Netherlands · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1587330979470-3595ac045ab0?auto=format&fit=crop&w=640&q=70')" href="/destinations/berlin/"><strong>Berlin</strong><span>Germany · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1592906209472-a36b1f3782ef?auto=format&fit=crop&w=640&q=70')" href="/destinations/prague/"><strong>Prague</strong><span>Czech Republic · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1616432902940-b7a1acbc60b3?auto=format&fit=crop&w=640&q=70')" href="/destinations/budapest/"><strong>Budapest</strong><span>Hungary · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=640&q=70')" href="/destinations/madrid/"><strong>Madrid</strong><span>Spain · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1555881400-89d5a9c86668?auto=format&fit=crop&w=640&q=70')" href="/destinations/porto/"><strong>Porto</strong><span>Portugal · $$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1476362174823-3a23f4aa6d76?auto=format&fit=crop&w=640&q=70')" href="/destinations/florence/"><strong>Florence</strong><span>Italy · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1414862625453-d87604a607e4?auto=format&fit=crop&w=640&q=70')" href="/destinations/dubrovnik/"><strong>Dubrovnik</strong><span>Croatia · $$$</span></a>
+        <a class="dest g-eu ph" style="--img:url('https://images.unsplash.com/photo-1561731172-9d906d7b13bf?auto=format&fit=crop&w=640&q=70')" href="/destinations/tbilisi/"><strong>Tbilisi</strong><span>Georgia · $</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-asia">
       <h2 id="r-asia">Asia</h2>
       <div class="dest-grid">
-        <a class="dest g-as" href="/destinations/bangkok/"><strong>Bangkok</strong><span>Thailand · $</span></a>
-        <a class="dest g-as" href="/destinations/bali/"><strong>Bali</strong><span>Indonesia · $</span></a>
-        <a class="dest g-as" href="/destinations/tokyo/"><strong>Tokyo</strong><span>Japan · $$$</span></a>
-        <a class="dest g-as" href="/destinations/hanoi/"><strong>Hanoi</strong><span>Vietnam · $</span></a>
-        <a class="dest g-as" href="/destinations/singapore/"><strong>Singapore</strong><span>Singapore · $$$</span></a>
-        <a class="dest g-as" href="/destinations/kuala-lumpur/"><strong>Kuala Lumpur</strong><span>Malaysia · $</span></a>
-        <a class="dest g-as" href="/destinations/seoul/"><strong>Seoul</strong><span>South Korea · $$</span></a>
-        <a class="dest g-as" href="/destinations/chiang-mai/"><strong>Chiang Mai</strong><span>Thailand · $</span></a>
-        <a class="dest g-as" href="/destinations/ho-chi-minh-city/"><strong>Ho Chi Minh City</strong><span>Vietnam · $</span></a>
-        <a class="dest g-as" href="/destinations/kyoto/"><strong>Kyoto</strong><span>Japan · $$$</span></a>
-        <a class="dest g-as" href="/destinations/kathmandu/"><strong>Kathmandu</strong><span>Nepal · $</span></a>
-        <a class="dest g-as" href="/destinations/goa/"><strong>Goa</strong><span>India · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1762950297550-1d8d7cce12ae?auto=format&fit=crop&w=640&q=70')" href="/destinations/bangkok/"><strong>Bangkok</strong><span>Thailand · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1715755455989-76413081ad10?auto=format&fit=crop&w=640&q=70')" href="/destinations/bali/"><strong>Bali</strong><span>Indonesia · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=640&q=70')" href="/destinations/tokyo/"><strong>Tokyo</strong><span>Japan · $$$</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1613131145282-9476375618e1?auto=format&fit=crop&w=640&q=70')" href="/destinations/hanoi/"><strong>Hanoi</strong><span>Vietnam · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=640&q=70')" href="/destinations/singapore/"><strong>Singapore</strong><span>Singapore · $$$</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1585031039436-16a906da2f05?auto=format&fit=crop&w=640&q=70')" href="/destinations/kuala-lumpur/"><strong>Kuala Lumpur</strong><span>Malaysia · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1535189043414-47a3c49a0bed?auto=format&fit=crop&w=640&q=70')" href="/destinations/seoul/"><strong>Seoul</strong><span>South Korea · $$</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1682826556362-2c06b7ac75c5?auto=format&fit=crop&w=640&q=70')" href="/destinations/chiang-mai/"><strong>Chiang Mai</strong><span>Thailand · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1521019795854-14e15f600980?auto=format&fit=crop&w=640&q=70')" href="/destinations/ho-chi-minh-city/"><strong>Ho Chi Minh City</strong><span>Vietnam · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1722292838097-505398a61bc2?auto=format&fit=crop&w=640&q=70')" href="/destinations/kyoto/"><strong>Kyoto</strong><span>Japan · $$$</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1592285896110-8d88b5b3a5d8?auto=format&fit=crop&w=640&q=70')" href="/destinations/kathmandu/"><strong>Kathmandu</strong><span>Nepal · $</span></a>
+        <a class="dest g-as ph" style="--img:url('https://images.unsplash.com/photo-1652820330085-82a0c2b88d78?auto=format&fit=crop&w=640&q=70')" href="/destinations/goa/"><strong>Goa</strong><span>India · $</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-afri">
       <h2 id="r-afri">Africa</h2>
       <div class="dest-grid">
-        <a class="dest g-af" href="/destinations/marrakech/"><strong>Marrakech</strong><span>Morocco · $$</span></a>
-        <a class="dest g-af" href="/destinations/zanzibar/"><strong>Zanzibar</strong><span>Tanzania · $$</span></a>
-        <a class="dest g-af" href="/destinations/cape-town/"><strong>Cape Town</strong><span>South Africa · $$</span></a>
-        <a class="dest g-af" href="/destinations/nairobi/"><strong>Nairobi</strong><span>Kenya · $$</span></a>
-        <a class="dest g-af" href="/destinations/chefchaouen/"><strong>Chefchaouen</strong><span>Morocco · $</span></a>
-        <a class="dest g-af" href="/destinations/tunis/"><strong>Tunis</strong><span>Tunisia · $</span></a>
-        <a class="dest g-af" href="/destinations/victoria-falls/"><strong>Victoria Falls</strong><span>Zambia · $$</span></a>
-        <a class="dest g-af" href="/destinations/kigali/"><strong>Kigali</strong><span>Rwanda · $$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=640&q=70')" href="/destinations/marrakech/"><strong>Marrakech</strong><span>Morocco · $$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1620896712848-d05411ec91ec?auto=format&fit=crop&w=640&q=70')" href="/destinations/zanzibar/"><strong>Zanzibar</strong><span>Tanzania · $$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1604763655221-b98ebdac6ddf?auto=format&fit=crop&w=640&q=70')" href="/destinations/cape-town/"><strong>Cape Town</strong><span>South Africa · $$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1683435299487-12296f884718?auto=format&fit=crop&w=640&q=70')" href="/destinations/nairobi/"><strong>Nairobi</strong><span>Kenya · $$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1569383746724-6f1b882b8f46?auto=format&fit=crop&w=640&q=70')" href="/destinations/chefchaouen/"><strong>Chefchaouen</strong><span>Morocco · $</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1607869861980-da5f9b8b4969?auto=format&fit=crop&w=640&q=70')" href="/destinations/tunis/"><strong>Tunis</strong><span>Tunisia · $</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?auto=format&fit=crop&w=640&q=70')" href="/destinations/victoria-falls/"><strong>Victoria Falls</strong><span>Zambia · $$</span></a>
+        <a class="dest g-af ph" style="--img:url('https://images.unsplash.com/photo-1689013398932-b576a11e07a1?auto=format&fit=crop&w=640&q=70')" href="/destinations/kigali/"><strong>Kigali</strong><span>Rwanda · $$</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-amer">
       <h2 id="r-amer">Americas</h2>
       <div class="dest-grid">
-        <a class="dest g-am" href="/destinations/mexico-city/"><strong>Mexico City</strong><span>Mexico · $$</span></a>
-        <a class="dest g-am" href="/destinations/cusco/"><strong>Cusco</strong><span>Peru · $$</span></a>
-        <a class="dest g-am" href="/destinations/new-york/"><strong>New York</strong><span>United States · $$$</span></a>
-        <a class="dest g-am" href="/destinations/rio-de-janeiro/"><strong>Rio de Janeiro</strong><span>Brazil · $$</span></a>
-        <a class="dest g-am" href="/destinations/buenos-aires/"><strong>Buenos Aires</strong><span>Argentina · $$</span></a>
-        <a class="dest g-am" href="/destinations/medellin/"><strong>Medellín</strong><span>Colombia · $</span></a>
-        <a class="dest g-am" href="/destinations/tulum/"><strong>Tulum</strong><span>Mexico · $$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1547686669-9a8cb1a22d91?auto=format&fit=crop&w=640&q=70')" href="/destinations/mexico-city/"><strong>Mexico City</strong><span>Mexico · $$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1658839764853-3669b1d18b16?auto=format&fit=crop&w=640&q=70')" href="/destinations/cusco/"><strong>Cusco</strong><span>Peru · $$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1496588152823-86ff7695e68f?auto=format&fit=crop&w=640&q=70')" href="/destinations/new-york/"><strong>New York</strong><span>United States · $$$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1544989164-22f292ae11b7?auto=format&fit=crop&w=640&q=70')" href="/destinations/rio-de-janeiro/"><strong>Rio de Janeiro</strong><span>Brazil · $$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1725499267114-15531716d101?auto=format&fit=crop&w=640&q=70')" href="/destinations/buenos-aires/"><strong>Buenos Aires</strong><span>Argentina · $$</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1715503234327-b57d32e5da0f?auto=format&fit=crop&w=640&q=70')" href="/destinations/medellin/"><strong>Medellín</strong><span>Colombia · $</span></a>
+        <a class="dest g-am ph" style="--img:url('https://images.unsplash.com/photo-1617220361167-9d556b850824?auto=format&fit=crop&w=640&q=70')" href="/destinations/tulum/"><strong>Tulum</strong><span>Mexico · $$</span></a>
       </div>
     </section>
     <section class="region" aria-labelledby="r-ocea">
       <h2 id="r-ocea">Oceania</h2>
       <div class="dest-grid">
-        <a class="dest g-oc" href="/destinations/sydney/"><strong>Sydney</strong><span>Australia · $$$</span></a>
-        <a class="dest g-oc" href="/destinations/melbourne/"><strong>Melbourne</strong><span>Australia · $$$</span></a>
-        <a class="dest g-oc" href="/destinations/queenstown/"><strong>Queenstown</strong><span>New Zealand · $$$</span></a>
+        <a class="dest g-oc ph" style="--img:url('https://images.unsplash.com/photo-1771760171302-2d60b9a3576f?auto=format&fit=crop&w=640&q=70')" href="/destinations/sydney/"><strong>Sydney</strong><span>Australia · $$$</span></a>
+        <a class="dest g-oc ph" style="--img:url('https://images.unsplash.com/photo-1514395462725-fb4566210144?auto=format&fit=crop&w=640&q=70')" href="/destinations/melbourne/"><strong>Melbourne</strong><span>Australia · $$$</span></a>
+        <a class="dest g-oc ph" style="--img:url('https://images.unsplash.com/photo-1547314283-befb6cc5cf29?auto=format&fit=crop&w=640&q=70')" href="/destinations/queenstown/"><strong>Queenstown</strong><span>New Zealand · $$$</span></a>
       </div>
     </section>
     <p class="note-sm" style="margin:26px 0 50px">Budget guide: $ under $40 a day, $$ $40 to $80, $$$ over $80, per person staying in hostels.</p>
