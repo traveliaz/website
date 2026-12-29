@@ -424,6 +424,15 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.92rem}
 .check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--pink)}
 .solo-f{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink);font-size:.78rem;font-weight:700}
+
+.tag.k-activity{background:#E3F6EF;color:#0E7A5F}.tag.k-spot{background:#FFF0E3;color:#A4511A}.tag.k-listing{background:#EAF0FF;color:#2443A6}
+.pill-sm{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface-2,rgba(0,0,0,.05));font-size:.78rem;font-weight:700}
+.map-link{color:var(--pink);font-weight:700;font-size:.88rem}
+.act-box{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--ok-soft,#E3F6EF);font-size:.92rem;margin:6px 0}
+.act-box strong{font-family:var(--head)}
+.held{padding:8px 12px;border-radius:10px;background:#FFF4DE;color:#8A5A00;font-size:.86rem;font-weight:600;margin:6px 0}
+.post-actions .primary-act{background:var(--pink);color:#fff;border-color:var(--pink)}
+.activity-extra{display:grid;gap:10px}
 /* Partner program: stats strip under the hero, steps, rate cards, calculator, application, then the partner's dashboard when signed in. */
 .p-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 @media (max-width:860px){.p-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -577,6 +586,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
           <button class="chip" role="tab" type="button" data-tab="refs" aria-selected="false">Referrals <span id="n-refs"></span></button>
           <button class="chip" role="tab" type="button" data-tab="payouts" aria-selected="false">Payouts</button>
           <button class="chip" role="tab" type="button" data-tab="reports" aria-selected="false">Community reports <span id="n-reports"></span></button>
+          <button class="chip" role="tab" type="button" data-tab="listings" aria-selected="false">Listings to check <span id="n-listings"></span></button>
           <button class="chip" role="tab" type="button" data-tab="groups" aria-selected="false">Group tours</button>
         </div>
         <div class="panel" id="ad-panel"><p class="sub">Loading…</p></div>
@@ -666,6 +676,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
     if (tab === "refs") return renderRefs(p);
     if (tab === "payouts") return renderPayouts(p);
     if (tab === "groups") return renderGroups(p);
+    if (tab === "listings") return renderListings(p);
     return renderReports(p);
   }
   const table = (cols) => { const w = el("div", "tbl-wrap"), t = el("table", "tbl"), th = el("thead"), tr = el("tr"); cols.forEach(c => { const h = el("th", c.endsWith("$") ? "num" : null, c.replace(/\$$/, "")); tr.append(h); }); th.append(tr); t.append(th); const tb = el("tbody"); t.append(tb); w.append(t); return { w, tb }; };
@@ -785,6 +796,26 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
                btn("Keep it", async () => { await sb.from("reports").delete().eq("id", r.id); toast("Report dismissed"); refresh(); }));
       if (r.post_id) { const l = el("a", "link", "Open post"); l.href = "/community/#post-" + r.post_id; l.target = "_blank"; x.append(l); }
       c.append(x); p.append(c);
+    });
+  }
+  async function renderListings(p) {
+    p.append(el("h3", null, "Listings to check"));
+    p.append(el("p", "sub", "Marketplace listings the automatic filter held back: borderline words such as massage, currency or bar, or a phone number or link. Prohibited goods are blocked before they get here."));
+    const { data, error } = await sb.from("posts").select("id,city,title,body,category,price_usd,review_reason,created_at,author:profiles(display_name)").eq("status", "review").order("created_at");
+    if (error) return p.append(el("p", "sub", "Couldn't load listings: " + error.message));
+    const n = document.getElementById("n-listings"); if (n) n.textContent = data && data.length ? "(" + data.length + ")" : "";
+    if (!data || !data.length) return p.append(el("p", "sub", "Nothing waiting. New held listings appear here."));
+    data.forEach(r => {
+      const card = el("div", "side-card"); card.style.marginTop = "12px";
+      card.append(el("strong", null, r.title), el("p", "sub", [(r.author && r.author.display_name) || "Member", r.city, r.category || "", r.price_usd != null ? "$" + r.price_usd : "", date(r.created_at)].filter(Boolean).join(" · ")), el("p", null, r.body));
+      const msg = el("p", "sub");
+      const row = el("div"); row.style.cssText = "display:flex;gap:8px;margin-top:10px";
+      [["Approve", "live", "btn btn-primary"], ["Remove", "removed", "btn btn-ghost"]].forEach(([label, st, cls]) => {
+        const b = el("button", cls, label); b.type = "button";
+        b.addEventListener("click", async () => { b.disabled = true; const { error: e } = await sb.rpc("admin_set_status", { p_post: r.id, p_status: st }); if (e) { b.disabled = false; msg.textContent = "Couldn't update: " + e.message; return; } card.remove(); });
+        row.append(b);
+      });
+      card.append(row, msg); p.append(card);
     });
   }
   async function renderGroups(p) {
