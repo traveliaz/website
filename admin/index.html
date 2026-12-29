@@ -69,14 +69,14 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 .logo{display:block;flex:none;color:var(--ink);line-height:0}
 .logo svg{height:40px;width:auto}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:10px}
+.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 10px;border-radius:10px;white-space:nowrap}
 .menu a:hover{color:var(--ink);background:var(--soft)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .cur{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .cur button{border:0;background:transparent;padding:7px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
 .cur button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .burger{display:none;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:8px;cursor:pointer}
-@media (max-width:980px){
+@media (max-width:1180px){
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   .menu.open{display:flex}
   .burger{display:inline-flex}
@@ -272,7 +272,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 /* footer */
 footer{background:var(--foot);color:var(--foot-muted);padding-block:56px 32px;font-size:.92rem}
 footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.foot{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:24px}
 .foot h4,.foot h2.fh{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--foot-ink)}
@@ -418,6 +418,21 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .bubble time{display:block;font-size:.72rem;opacity:.7;margin-top:2px}
 .send{display:flex;gap:8px;align-items:flex-end}
 .send textarea{flex:1;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);resize:none;min-width:0}
+
+.review-extra{display:grid;gap:10px}
+.review-extra small{color:var(--muted);font-weight:500}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.92rem}
+.check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--pink)}
+.solo-f{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink);font-size:.78rem;font-weight:700}
+
+.tag.k-activity{background:#E3F6EF;color:#0E7A5F}.tag.k-spot{background:#FFF0E3;color:#A4511A}.tag.k-listing{background:#EAF0FF;color:#2443A6}
+.pill-sm{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface-2,rgba(0,0,0,.05));font-size:.78rem;font-weight:700}
+.map-link{color:var(--pink);font-weight:700;font-size:.88rem}
+.act-box{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--ok-soft,#E3F6EF);font-size:.92rem;margin:6px 0}
+.act-box strong{font-family:var(--head)}
+.held{padding:8px 12px;border-radius:10px;background:#FFF4DE;color:#8A5A00;font-size:.86rem;font-weight:600;margin:6px 0}
+.post-actions .primary-act{background:var(--pink);color:#fff;border-color:var(--pink)}
+.activity-extra{display:grid;gap:10px}
 /* Partner program: stats strip under the hero, steps, rate cards, calculator, application, then the partner's dashboard when signed in. */
 .p-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
 @media (max-width:860px){.p-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -536,10 +551,11 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
     <ul class="menu" id="menu">
       <li><a href="/#stays">Stays</a></li>
       <li><a href="/flights/">Flights</a></li>
+      <li><a href="/destinations/">Destinations</a></li>
       <li><a href="/#tours">Things to do</a></li>
-      <li><a href="/#plan">Car rental</a></li>
       <li><a href="/#business">For business</a></li>
       <li><a href="/community/">Community</a></li>
+      <li><a href="/trip-planner/">Trip planner</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-ghost" href="/#faq">Help</a>
@@ -570,6 +586,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
           <button class="chip" role="tab" type="button" data-tab="refs" aria-selected="false">Referrals <span id="n-refs"></span></button>
           <button class="chip" role="tab" type="button" data-tab="payouts" aria-selected="false">Payouts</button>
           <button class="chip" role="tab" type="button" data-tab="reports" aria-selected="false">Community reports <span id="n-reports"></span></button>
+          <button class="chip" role="tab" type="button" data-tab="listings" aria-selected="false">Listings to check <span id="n-listings"></span></button>
+          <button class="chip" role="tab" type="button" data-tab="groups" aria-selected="false">Group tours</button>
         </div>
         <div class="panel" id="ad-panel"><p class="sub">Loading…</p></div>
         <div class="panel" style="margin-top:18px"><h3>Clicks from all partners, last 30 days</h3><div class="chart" id="ad-chart"></div></div>
@@ -589,9 +607,10 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
       </div>
       <div><h2 class="fh">Egypt city guides</h2><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
       <div><h2 class="fh">Things to do</h2><ul><li><a href="/#tours">Giza Pyramids tours</a></li><li><a href="/#tours">Luxor balloon rides</a></li><li><a href="/#tours">Red Sea snorkeling</a></li><li><a href="/#tours">Abu Simbel trips</a></li></ul></div>
+      <div><h2 class="fh">Plan smarter</h2><ul><li><a href="/trip-planner/">Trip planner</a></li><li><a href="/fair-prices/">Fair prices &amp; scams</a></li><li><a href="/group-tours/">Group tours</a></li><li><a href="/arrival-kit/">Arrival kit</a></li><li><a href="/destinations/">Destinations worldwide</a></li><li><a href="/#plan">Car rental</a></li></ul></div>
       <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Traveliaz</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/community/">Solo traveler community</a></li><li><a href="/partners/">Partner program</a></li><li><a href="/#business">For business</a></li><li><a href="/#business">Exhibitions</a></li><li><a href="/#faq">Help</a></li></ul></div>
     </div>
-    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, December 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Prices in EGP use reference rates of 54 EGP per USD and 58 EGP per EUR (Central Bank of Egypt, December 2026); hostel prices are converted from Hostelworld's euro rates. Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
     <p class="legal-links"><a href="/terms/">Terms of use and booking</a> · <a href="/privacy/">Privacy policy</a> · <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
     <p class="credit">Website designed by <a href="https://egowebservices.com/" target="_blank" rel="noopener">EGO Web Services LLC</a></p>
   </div>
@@ -656,6 +675,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
     if (tab === "partners") return renderPartners(p);
     if (tab === "refs") return renderRefs(p);
     if (tab === "payouts") return renderPayouts(p);
+    if (tab === "groups") return renderGroups(p);
+    if (tab === "listings") return renderListings(p);
     return renderReports(p);
   }
   const table = (cols) => { const w = el("div", "tbl-wrap"), t = el("table", "tbl"), th = el("thead"), tr = el("tr"); cols.forEach(c => { const h = el("th", c.endsWith("$") ? "num" : null, c.replace(/\$$/, "")); tr.append(h); }); th.append(tr); t.append(th); const tb = el("tbody"); t.append(tb); w.append(t); return { w, tb }; };
@@ -776,6 +797,43 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
       if (r.post_id) { const l = el("a", "link", "Open post"); l.href = "/community/#post-" + r.post_id; l.target = "_blank"; x.append(l); }
       c.append(x); p.append(c);
     });
+  }
+  async function renderListings(p) {
+    p.append(el("h3", null, "Listings to check"));
+    p.append(el("p", "sub", "Marketplace listings the automatic filter held back: borderline words such as massage, currency or bar, or a phone number or link. Prohibited goods are blocked before they get here."));
+    const { data, error } = await sb.from("posts").select("id,city,title,body,category,price_usd,review_reason,created_at,author:profiles(display_name)").eq("status", "review").order("created_at");
+    if (error) return p.append(el("p", "sub", "Couldn't load listings: " + error.message));
+    const n = document.getElementById("n-listings"); if (n) n.textContent = data && data.length ? "(" + data.length + ")" : "";
+    if (!data || !data.length) return p.append(el("p", "sub", "Nothing waiting. New held listings appear here."));
+    data.forEach(r => {
+      const card = el("div", "side-card"); card.style.marginTop = "12px";
+      card.append(el("strong", null, r.title), el("p", "sub", [(r.author && r.author.display_name) || "Member", r.city, r.category || "", r.price_usd != null ? "$" + r.price_usd : "", date(r.created_at)].filter(Boolean).join(" · ")), el("p", null, r.body));
+      const msg = el("p", "sub");
+      const row = el("div"); row.style.cssText = "display:flex;gap:8px;margin-top:10px";
+      [["Approve", "live", "btn btn-primary"], ["Remove", "removed", "btn btn-ghost"]].forEach(([label, st, cls]) => {
+        const b = el("button", cls, label); b.type = "button";
+        b.addEventListener("click", async () => { b.disabled = true; const { error: e } = await sb.rpc("admin_set_status", { p_post: r.id, p_status: st }); if (e) { b.disabled = false; msg.textContent = "Couldn't update: " + e.message; return; } card.remove(); });
+        row.append(b);
+      });
+      card.append(row, msg); p.append(card);
+    });
+  }
+  async function renderGroups(p) {
+    p.append(el("h3", null, "Group tours"));
+    p.append(el("p", "sub", "Travelers who joined a group date. Email the group two days before to confirm the final price."));
+    const { data, error } = await sb.rpc("admin_groups");
+    if (error) return p.append(el("p", "sub", "Couldn't load groups: " + error.message));
+    if (!data || !data.length) return p.append(el("p", "sub", "No group sign-ups yet."));
+    const { w, tb } = table(["Date", "Tour", "City", "Travelers$", "Sign-ups$"]);
+    data.forEach(g => { const tr = el("tr"); [date(g.tour_date), g.tour_key, g.city, String(g.people), String(g.members)].forEach((v, i) => tr.append(el("td", i > 2 ? "num" : null, v))); tb.append(tr); });
+    p.append(w);
+    const { data: rows } = await sb.from("group_joins").select("tour_key,tour_date,people,note,created_at,member:profiles(display_name)").gte("tour_date", new Date().toISOString().slice(0, 10)).order("tour_date");
+    if (rows && rows.length) {
+      p.append(el("h3", null, "Sign-ups"));
+      const t2 = table(["Date", "Tour", "Member", "Travelers$", "Note"]);
+      rows.forEach(r => { const tr = el("tr"); [date(r.tour_date), r.tour_key, (r.member && r.member.display_name) || "Member", String(r.people), r.note || ""].forEach((v, i) => tr.append(el("td", i === 3 ? "num" : null, v))); t2.tb.append(tr); });
+      p.append(t2.w);
+    }
   }
   function barChart(days) {
     const W = 900, H = 160, pad = 26, n = days.length || 30, max = Math.max(4, ...days.map(d => +d.clicks)), bw = (W - pad) / n;

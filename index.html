@@ -105,14 +105,14 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 .logo{display:block;flex:none;color:var(--ink);line-height:0}
 .logo svg{height:40px;width:auto}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:10px}
+.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 10px;border-radius:10px;white-space:nowrap}
 .menu a:hover{color:var(--ink);background:var(--soft)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .cur{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .cur button{border:0;background:transparent;padding:7px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
 .cur button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .burger{display:none;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:8px;cursor:pointer}
-@media (max-width:980px){
+@media (max-width:1180px){
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   .menu.open{display:flex}
   .burger{display:inline-flex}
@@ -330,7 +330,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 /* footer */
 footer{background:var(--foot);color:var(--foot-muted);padding-block:56px 32px;font-size:.92rem}
 footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.foot{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:24px}
 .foot h4,.foot h2.fh{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--foot-ink)}
@@ -381,10 +381,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     <ul class="menu" id="menu">
       <li><a href="#stays">Stays</a></li>
       <li><a href="/flights/">Flights</a></li>
+      <li><a href="/destinations/">Destinations</a></li>
       <li><a href="#tours">Things to do</a></li>
-      <li><a href="#plan">Car rental</a></li>
       <li><a href="#business">For business</a></li>
       <li><a href="/community/">Community</a></li>
+      <li><a href="/trip-planner/">Trip planner</a></li>
     </ul>
     <div class="nav-right">
       <div class="cur" role="group" aria-label="Currency for prices" title="Currency for prices">
@@ -655,6 +656,20 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       </div>
     </div>
   </section>
+  <section class="block" id="smart" aria-labelledby="smart-title" style="padding-block:48px 8px">
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:6px"><div><h2 id="smart-title">Travel Egypt smarter</h2><p>Know the fair price, travel cheaper together and land with everything sorted.</p></div></div>
+      <div class="extras">
+        <a class="extra" href="/fair-prices/"><span class="ic"><svg class="icon"><use href="#i-tag"/></svg></span><span><strong>Fair prices &amp; scams</strong><span>What taxis, tickets, feluccas and camel rides should really cost</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+        <a class="extra" href="/group-tours/"><span class="ic"><svg class="icon"><use href="#i-group"/></svg></span><span><strong>Group tours, cheaper together</strong><span>Join other solo travelers on the same date: up to 25% off</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+        <a class="extra" href="/trip-planner/"><span class="ic"><svg class="icon"><use href="#i-pin"/></svg></span><span><strong>Trip planner</strong><span>A day-by-day Egypt plan with a budget, ready to share with family</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+        <a class="extra" href="/arrival-kit/"><span class="ic"><svg class="icon"><use href="#i-plane"/></svg></span><span><strong>Arrival kit</strong><span>eSIM, airport pickup and your first night before you land</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+        <a class="extra" href="/destinations/"><span class="ic"><svg class="icon"><use href="#i-pin"/></svg></span><span><strong>Beyond Egypt</strong><span>Solo guides to Dubai, Istanbul, Petra, Rome, Bangkok, Bali and more</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+        <a class="extra" href="/community/"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><span><strong>Meet up and buy local</strong><span>Join activities with other travelers, find local spots, book local guides, and see the hostels solo women recommend</span></span><svg class="icon go"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
   <section class="block soft" id="join-us" aria-labelledby="join-title" style="padding-block:48px">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:6px"><div><h2 id="join-title">Travel with others, or earn with us</h2><p>Meet solo travelers heading the same way, or recommend Traveliaz and earn on every booking.</p></div></div>
@@ -690,6 +705,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       </div>
       <div><h2 class="fh">Egypt city guides</h2><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
       <div><h2 class="fh">Things to do</h2><ul><li><a href="#tours" data-tour-city="cairo">Giza Pyramids tours</a></li><li><a href="#tours" data-tour-city="luxor">Luxor balloon rides</a></li><li><a href="#tours" data-tour-city="hurghada">Red Sea snorkeling</a></li><li><a href="#tours" data-tour-city="aswan">Abu Simbel trips</a></li></ul></div>
+      <div><h2 class="fh">Plan smarter</h2><ul><li><a href="/trip-planner/">Trip planner</a></li><li><a href="/fair-prices/">Fair prices &amp; scams</a></li><li><a href="/group-tours/">Group tours</a></li><li><a href="/arrival-kit/">Arrival kit</a></li><li><a href="/destinations/">Destinations worldwide</a></li><li><a href="/#plan">Car rental</a></li></ul></div>
       <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Traveliaz</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/community/">Solo traveler community</a></li><li><a href="/partners/">Partner program</a></li><li><a href="#business">For business</a></li><li><a href="#business">Exhibitions</a></li><li><a href="#faq">Help</a></li></ul></div>
     </div>
     <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Prices in EGP use reference rates of 54 EGP per USD and 58 EGP per EUR (Central Bank of Egypt, December 2026); hostel prices are converted from Hostelworld's euro rates. Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
@@ -1096,6 +1112,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 })();
 </script>
 <script src="/assets/ref.js" defer></script>
+<script src="/assets/badges.js" defer></script>
 <script src="/assets/consent.js" defer></script>
 </body>
 </html>

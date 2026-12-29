@@ -27,11 +27,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.head.appendChild(script);
   };
 </script>
-<title>Egypt Solo Traveler Community &amp; Travel Buddies | Traveliaz</title>
-<meta name="description" content="Join solo travelers in Egypt: share trip stories and honest reviews, ask questions and find travel buddies in Cairo, Luxor, Aswan and the Red Sea.">
+<title>Egypt Solo Traveler Community: Meetups &amp; Buddies | Traveliaz</title>
+<meta name="description" content="Join solo travelers in Egypt: share reviews and local spots, join activities and meetups, find travel buddies and book local guides and services.">
 <link rel="canonical" href="https://www.traveliaz.com/community/">
-<meta property="og:title" content="Egypt Solo Traveler Community &amp; Travel Buddies">
-<meta property="og:description" content="Join solo travelers in Egypt: share trip stories and honest reviews, ask questions and find travel buddies in Cairo, Luxor, Aswan and the Red Sea.">
+<meta property="og:title" content="Egypt Solo Traveler Community: Meetups &amp; Buddies">
+<meta property="og:description" content="Join solo travelers in Egypt: share reviews and local spots, join activities and meetups, find travel buddies and book local guides and services.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.traveliaz.com/community/">
 <meta property="og:site_name" content="Traveliaz">
@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1685616075808-04bb9db4ea1c?auto=format&fit=crop&w=1200&h=630&q=75">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "Community", "url": "https://www.traveliaz.com/community/", "description": "Join solo travelers in Egypt: share trip stories and honest reviews, ask questions and find travel buddies in Cairo, Luxor, Aswan and the Red Sea.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Traveliaz", "url": "https://www.traveliaz.com/"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Community", "url": "https://www.traveliaz.com/community/", "description": "Join solo travelers in Egypt: share reviews and local spots, join activities and meetups, find travel buddies and book local guides and services.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Traveliaz", "url": "https://www.traveliaz.com/"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.traveliaz.com/"}, {"@type": "ListItem", "position": 2, "name": "Community", "item": "https://www.traveliaz.com/community/"}]}
@@ -96,14 +96,14 @@ header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgrou
 .logo{display:block;flex:none;color:var(--ink);line-height:0}
 .logo svg{height:40px;width:auto}
 .menu{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:10px}
+.menu a{display:block;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 10px;border-radius:10px;white-space:nowrap}
 .menu a:hover{color:var(--ink);background:var(--soft)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
 .cur{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .cur button{border:0;background:transparent;padding:7px 10px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
 .cur button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .burger{display:none;border:1.5px solid var(--line);background:transparent;border-radius:10px;padding:8px;cursor:pointer}
-@media (max-width:980px){
+@media (max-width:1180px){
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
   .menu.open{display:flex}
   .burger{display:inline-flex}
@@ -299,7 +299,7 @@ details p{color:var(--muted);margin-top:10px;max-width:62ch}
 /* footer */
 footer{background:var(--foot);color:var(--foot-muted);padding-block:56px 32px;font-size:.92rem}
 footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
-.foot{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.foot{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:24px}
 .foot h4,.foot h2.fh{color:var(--foot-ink);font-size:.95rem;margin-bottom:10px}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .foot a{text-decoration:none}.foot a:hover{color:var(--foot-ink)}
@@ -445,6 +445,21 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .bubble time{display:block;font-size:.72rem;opacity:.7;margin-top:2px}
 .send{display:flex;gap:8px;align-items:flex-end}
 .send textarea{flex:1;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);resize:none;min-width:0}
+
+.review-extra{display:grid;gap:10px}
+.review-extra small{color:var(--muted);font-weight:500}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:.92rem}
+.check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--pink)}
+.solo-f{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:var(--pink-soft);color:var(--pink);font-size:.78rem;font-weight:700}
+
+.tag.k-activity{background:#E3F6EF;color:#0E7A5F}.tag.k-spot{background:#FFF0E3;color:#A4511A}.tag.k-listing{background:#EAF0FF;color:#2443A6}
+.pill-sm{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--surface-2,rgba(0,0,0,.05));font-size:.78rem;font-weight:700}
+.map-link{color:var(--pink);font-weight:700;font-size:.88rem}
+.act-box{display:grid;gap:2px;padding:10px 12px;border-radius:12px;background:var(--ok-soft,#E3F6EF);font-size:.92rem;margin:6px 0}
+.act-box strong{font-family:var(--head)}
+.held{padding:8px 12px;border-radius:10px;background:#FFF4DE;color:#8A5A00;font-size:.86rem;font-weight:600;margin:6px 0}
+.post-actions .primary-act{background:var(--pink);color:#fff;border-color:var(--pink)}
+.activity-extra{display:grid;gap:10px}
 </style>
 </head>
 <body>
@@ -482,10 +497,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     <ul class="menu" id="menu">
       <li><a href="/#stays">Stays</a></li>
       <li><a href="/flights/">Flights</a></li>
+      <li><a href="/destinations/">Destinations</a></li>
       <li><a href="/#tours">Things to do</a></li>
-      <li><a href="/#plan">Car rental</a></li>
       <li><a href="/#business">For business</a></li>
       <li><a href="/community/" aria-current="page">Community</a></li>
+      <li><a href="/trip-planner/">Trip planner</a></li>
     </ul>
     <div class="nav-right">
       <a class="btn btn-ghost" href="/#faq">Help</a>
@@ -502,8 +518,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <div class="in">
         <span class="kicker">Traveliaz community</span>
         <h1 id="c-title">The Egypt solo traveler community</h1>
-        <p style="margin-top:10px;font-size:1.08rem">Share your trip stories and honest reviews, ask locals and other travelers, and find a travel buddy for the Pyramids, the Nile or the Red Sea.</p>
-        <div class="cta-row"><button class="btn btn-primary" type="button" data-compose="story">Share your experience</button><button class="btn hero-ghost" type="button" data-compose="buddy">Find a travel buddy</button></div>
+        <p style="margin-top:10px;font-size:1.08rem">Share stories and honest reviews, recommend your favourite local spots, join activities with other solo travelers, find a travel buddy, and buy or offer local services.</p>
+        <div class="cta-row"><button class="btn btn-primary" type="button" data-compose="story">Share your experience</button><button class="btn hero-ghost" type="button" data-compose="activity">Start an activity</button></div>
       </div>
     </section>
   </div>
@@ -515,6 +531,9 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-heart"/></svg></div><h3>Stories and reviews</h3><p>Write about the hostel, tour or city you just visited and rate it out of five, so the next traveler knows what to expect.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-pin"/></svg></div><h3>Questions and tips</h3><p>Ask anything about Egypt, from airport transfers to safe neighbourhoods, and answer what you know.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-group"/></svg></div><h3>Travel buddies</h3><p>Post your dates and route, then message other members privately to share a felucca, a taxi or a sunrise.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><h3>Activities together</h3><p>Host or join a walking tour, a koshary dinner or a sunset felucca. Pick a time and a public meeting point, and others join you.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-pin"/></svg></div><h3>Local spots</h3><p>Recommend the best food, cafés, viewpoints and hidden gems in each city, with a map link so others can find them.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-tag"/></svg></div><h3>Local marketplace</h3><p>Guides, drivers, photographers and makers can offer a service or product, and travelers message them directly.</p></div>
       </div>
     </div>
   </section>
@@ -530,6 +549,9 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
           <button class="chip" type="button" data-kind="tip" aria-pressed="false">Tips</button>
           <button class="chip" type="button" data-kind="question" aria-pressed="false">Questions</button>
           <button class="chip" type="button" data-kind="buddy" aria-pressed="false">Travel buddies</button>
+          <button class="chip" type="button" data-kind="activity" aria-pressed="false">Activities</button>
+          <button class="chip" type="button" data-kind="spot" aria-pressed="false">Local spots</button>
+          <button class="chip" type="button" data-kind="listing" aria-pressed="false">Marketplace</button>
         </div>
         <div class="filter-row"><label for="city-filter">City</label><select id="city-filter"><option value="">All of Egypt</option></select></div>
         <div id="posts" class="posts" aria-live="polite"><p class="empty">Loading posts…</p></div>
@@ -563,8 +585,9 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
           <ul class="rules">
             <li>Share your own experiences, honestly. Reviews must be places you visited.</li>
             <li>Be kind. No hate, harassment or scams.</li>
-            <li>No ads or selling. Tour operators can contact us at <a href="mailto:info@traveliaz.com">info@traveliaz.com</a>.</li>
-            <li>Keep phone numbers, passports and money out of public posts. Meet new buddies in public places.</li>
+            <li>Selling goes in the Marketplace only. No alcohol, drugs, sexual services, weapons, fake documents, antiquities or gambling: these are blocked automatically.</li>
+            <li>Agree prices in messages before you meet, and never pay a stranger in advance.</li>
+            <li>Keep phone numbers, passports and money out of public posts. Meet new buddies and activity groups in public places.</li>
           </ul>
           <p class="sub">Use Report on anything that breaks these rules. The Traveliaz team reviews every report.</p>
         </div>
@@ -583,6 +606,31 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <label id="rate-wrap" hidden>Your rating
         <span class="star-pick" role="radiogroup" aria-label="Rating out of 5" id="star-pick"></span>
       </label>
+    </div>
+    <div class="review-extra" id="review-extra" hidden>
+      <label>Place you're reviewing <small>(optional)</small><input id="p-place" maxlength="80" list="place-list" placeholder="Meramees Hostel"></label>
+      <datalist id="place-list"><option value="Meramees Hostel"><option value="Freedom Hostel"><option value="Villa Layla"><option value="Happy Land Hotel"><option value="New Everest Hostel"><option value="Al Salam Camp"><option value="Go Inn Backpackers"><option value="David Hostel"><option value="Bedcoin Hostel"><option value="Sea Waves Hotel"><option value="Oonas Dive Club"><option value="Ithaka Raml Hostel"></datalist>
+      <label class="check"><input type="checkbox" id="p-solo-f"> I'm a woman travelling solo and I'd recommend this place to other women</label>
+    </div>
+    <div class="two" id="listing-extra" hidden>
+      <label>Category<select id="p-lcat"><option value="tour guide">Tour guide</option><option value="transport">Driver or transport</option><option value="photography">Photography</option><option value="accommodation">Room or stay</option><option value="food">Food and cooking</option><option value="crafts">Crafts and souvenirs</option><option value="lessons">Lessons and classes</option><option value="other">Something else</option></select></label>
+      <label>Price in USD <small>(optional)</small><input id="p-price" type="number" min="0" max="100000" step="1" inputmode="decimal" placeholder="25"></label>
+      <p class="sub" style="grid-column:1/-1">Listings are checked automatically. Alcohol, drugs, sexual services, weapons, fake documents, antiquities and gambling are not allowed. Some listings wait for a quick check by our team. Travelers will message you here, so leave phone numbers out.</p>
+    </div>
+    <div class="two" id="spot-extra" hidden>
+      <label>Type of place<select id="p-scat"><option value="food">Food</option><option value="cafe">Café</option><option value="sight">Sight</option><option value="viewpoint">Viewpoint</option><option value="beach">Beach</option><option value="shopping">Shopping</option><option value="hidden gem">Hidden gem</option></select></label>
+      <label>Google Maps link <small>(optional)</small><input id="p-map" type="url" maxlength="300" placeholder="https://maps.app.goo.gl/…"></label>
+    </div>
+    <div class="activity-extra" id="activity-extra" hidden>
+      <div class="two">
+        <label>Date<input type="date" id="p-adate"></label>
+        <label>Time<input type="time" id="p-atime" value="17:00"></label>
+      </div>
+      <div class="two">
+        <label>Meeting point<input id="p-meet" maxlength="120" placeholder="Corniche ferry dock, Aswan"></label>
+        <label>Group size, including you<select id="p-cap"><option value="">No limit</option><option>3</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>15</option><option>20</option></select></label>
+      </div>
+      <p class="sub">Meet in a busy public place, share the cost fairly, and never ask people to pay you in advance.</p>
     </div>
     <div class="two" id="dates-wrap" hidden>
       <label>From<input type="date" id="p-from"></label>
@@ -633,9 +681,10 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       </div>
       <div><h2 class="fh">Egypt city guides</h2><ul><li><a href="/cairo/">Cairo</a></li><li><a href="/luxor/">Luxor</a></li><li><a href="/aswan/">Aswan</a></li><li><a href="/hurghada/">Hurghada</a></li><li><a href="/sharm-el-sheikh/">Sharm El Sheikh</a></li><li><a href="/alexandria/">Alexandria</a></li></ul></div>
       <div><h2 class="fh">Things to do</h2><ul><li><a href="/#tours">Giza Pyramids tours</a></li><li><a href="/#tours">Luxor balloon rides</a></li><li><a href="/#tours">Red Sea snorkeling</a></li><li><a href="/#tours">Abu Simbel trips</a></li></ul></div>
+      <div><h2 class="fh">Plan smarter</h2><ul><li><a href="/trip-planner/">Trip planner</a></li><li><a href="/fair-prices/">Fair prices &amp; scams</a></li><li><a href="/group-tours/">Group tours</a></li><li><a href="/arrival-kit/">Arrival kit</a></li><li><a href="/destinations/">Destinations worldwide</a></li><li><a href="/#plan">Car rental</a></li></ul></div>
       <div><h2 class="fh">Company</h2><ul><li><a href="/about/">About Traveliaz</a></li><li><a href="/contact/">Contact us</a></li><li><a href="/flights/">Cheap flights to Egypt</a></li><li><a href="/community/">Solo traveler community</a></li><li><a href="/partners/">Partner program</a></li><li><a href="/#business">For business</a></li><li><a href="/#business">Exhibitions</a></li><li><a href="/#faq">Help</a></li></ul></div>
     </div>
-    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Tour prices in EGP use a reference rate of 54 EGP per USD (Central Bank of Egypt, December 2026). Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
+    <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Prices in EGP use reference rates of 54 EGP per USD and 58 EGP per EUR (Central Bank of Egypt, December 2026); hostel prices are converted from Hostelworld's euro rates. Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
     <p class="legal-links"><a href="/terms/">Terms of use and booking</a> · <a href="/privacy/">Privacy policy</a> · <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
     <p class="credit">Website designed by <a href="https://egowebservices.com/" target="_blank" rel="noopener">EGO Web Services LLC</a></p>
   </div>
@@ -653,13 +702,19 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpeWp6c3FrbWt3YWdycG15Z3hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNTU1NzAsImV4cCI6MjExMzkzMTU3MH0.xDk-yj2FLFUO2_Ieqy_PVpcMoc9IYgNszpvaNlo5LeU";
   const PAGE = 15;
   const CITIES = { cairo: "Cairo", luxor: "Luxor", aswan: "Aswan", hurghada: "Hurghada", sharm: "Sharm El Sheikh", alexandria: "Alexandria", other: "Elsewhere in Egypt" };
-  const KINDS = { story: "Story", review: "Review", tip: "Tip", question: "Question", buddy: "Travel buddy" };
+  const KINDS = { story: "Story", review: "Review", tip: "Tip", question: "Question", buddy: "Travel buddy", activity: "Activity", spot: "Local spot", listing: "For sale" };
+  const LCAT = { "tour guide": "Tour guide", transport: "Driver or transport", photography: "Photography", accommodation: "Room or stay", food: "Food and cooking", crafts: "Crafts and souvenirs", lessons: "Lessons and classes", other: "Service" };
+  const SCAT = { food: "Food", cafe: "Café", sight: "Sight", viewpoint: "Viewpoint", beach: "Beach", shopping: "Shopping", "hidden gem": "Hidden gem" };
+  let myJoins = new Set();
   const PH = {
     story: ["Three days in Aswan on a budget", "What you did, what surprised you, and what you would do differently."],
     review: ["Meramees Hostel, Cairo: great rooftop, noisy street", "Name the place, what you paid, what was good and what was not."],
     tip: ["Use the metro to reach Giza for 10 EGP", "One clear tip other travelers can use."],
     question: ["Is the night train from Cairo to Aswan worth it?", "Give some context: your dates, budget and what you already know."],
-    buddy: ["Looking for a buddy for Abu Simbel, 12 March", "Your route, dates and what you would like to share: a taxi, a tour, a felucca."]
+    buddy: ["Looking for a buddy for Abu Simbel, 12 March", "Your route, dates and what you would like to share: a taxi, a tour, a felucca."],
+    activity: ["Sunset felucca together, split the boat", "What you'll do, roughly how much it costs each, and anything people should bring."],
+    spot: ["Best koshary in Downtown Cairo", "What to order or see, the price, the best time to go and how to find it."],
+    listing: ["Portrait photographer at the Pyramids", "What you offer, how long it takes, what's included and when you're available."]
   };
 
   const $ = s => document.querySelector(s);
@@ -671,7 +726,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   const avatar = (p, sm) => { const a = el("span", "avatar" + (sm ? " sm" : ""), initials(p && p.display_name)); a.style.background = `hsl(${hue(p && p.id)} 62% 42%)`; a.setAttribute("aria-hidden", "true"); return a; };
   const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago"; if (s < 86400) return Math.floor(s / 3600) + " h ago"; if (s < 86400 * 30) return Math.floor(s / 86400) + " d ago"; return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); };
   const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
-  const friendly = err => { const m = String((err && (err.message || err.hint)) || err || ""); if (/rate_limited/.test(m)) return "You've posted a lot in the last hour. Please try again a little later."; if (/JWT|auth|not authenticated/i.test(m)) return "Please sign in again."; if (/check constraint/i.test(m)) return "Something is too short or too long. Check the title and text."; return "That didn't work. Check your connection and try again."; };
+  const friendly = err => { const m = String((err && (err.message || err.hint)) || err || ""); if (/prohibited_listing/.test(m)) return "That isn't allowed on Traveliaz: no alcohol, drugs, sexual services, weapons, fake documents, antiquities or gambling."; if (/activity_fields/.test(m)) return "Add a date, a time and a meeting point."; if (/bad_date/.test(m)) return "Pick a time in the future, within the next 6 months."; if (/activity_full/.test(m)) return "This activity is full."; if (/activity_past/.test(m)) return "This activity has already started."; if (/map_url/.test(m)) return "Use a Google Maps share link, or leave the map link empty."; if (/rate_limited/.test(m)) return "You've posted a lot in the last hour. Please try again a little later."; if (/JWT|auth|not authenticated/i.test(m)) return "Please sign in again."; if (/check constraint/i.test(m)) return "Something is too short or too long. Check the title and text."; return "That didn't work. Check your connection and try again."; };
   const openDlg = d => { if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", ""); };
   const closeDlg = d => { if (d.close) d.close(); else d.removeAttribute("open"); };
   document.querySelectorAll("dialog").forEach(d => {
@@ -692,7 +747,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   const profileCache = new Map();
 
   // ---------- Auth ----------
-  const redirectTo = location.origin + "/community/";
+  const nextPath = (new URLSearchParams(location.search).get("next") || "").trim();
+  const redirectTo = location.origin + (/^\/[a-z0-9\-\/]*$/.test(nextPath) ? nextPath : "/community/");
   $("#g-in").addEventListener("click", async () => {
     track("community_sign_in", { method: "google" });
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
@@ -721,6 +777,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     $("#acct").hidden = !!me; $("#me").hidden = !me;
     if (!me) { myProfile = null; unsubscribe(); renderPosts(true); return; }
     myProfile = await getProfile(me.id, true);
+    try { const { data: js } = await sb.from("activity_joins").select("post_id").eq("member", me.id); myJoins = new Set((js || []).map(x => x.post_id)); } catch (e) {}
     if (!myProfile) { // profile trigger may lag a moment on first sign-in
       await new Promise(r => setTimeout(r, 800)); myProfile = await getProfile(me.id, true);
     }
@@ -778,8 +835,11 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   async function renderPosts(reset) {
     const box = $("#posts");
     if (reset) { offset = 0; box.replaceChildren(el("p", "empty", "Loading posts…")); }
-    let q = sb.from("posts").select("id,kind,city,title,body,rating,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").order("created_at", { ascending: false }).range(offset, offset + PAGE - 1);
+    let q = sb.from("posts").select("id,kind,city,title,body,rating,place,solo_female_ok,status,category,price_usd,map_url,starts_at,meet_place,capacity,join_count,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)");
     if (filterKind) q = q.eq("kind", filterKind);
+    if (filterKind === "activity") q = q.gte("starts_at", new Date().toISOString()).order("starts_at", { ascending: true });
+    else q = q.order("created_at", { ascending: false });
+    q = q.range(offset, offset + PAGE - 1);
     if (filterCity) q = q.eq("city", filterCity);
     const { data, error } = await q;
     if (reset) box.replaceChildren();
@@ -799,14 +859,38 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     who.append(el("span", "sub", [p.author && p.author.country, CITIES[p.city], ago(p.created_at)].filter(Boolean).join(" · ")));
     head.append(who, el("span", "tag k-" + p.kind, KINDS[p.kind]));
     a.append(head, el("h3", null, p.title));
-    if (p.kind === "review" && p.rating) { const s = el("div", "facts-line"); const st = el("span", "stars", "★".repeat(p.rating) + "☆".repeat(5 - p.rating)); st.setAttribute("aria-label", `Rated ${p.rating} out of 5`); s.append(st); a.append(s); }
+    if (p.kind === "review" && p.rating) { const s = el("div", "facts-line"); const st = el("span", "stars", "★".repeat(p.rating) + "☆".repeat(5 - p.rating)); st.setAttribute("aria-label", `Rated ${p.rating} out of 5`); s.append(st); if (p.place) s.append(el("span", null, p.place)); if (p.solo_female_ok) s.append(el("span", "solo-f", "Recommended by a solo woman traveler")); a.append(s); }
+    if (p.status === "review") a.append(el("div", "held", "Waiting for a quick check by our team. Only you can see this for now."));
+    if (p.kind === "listing") { const f = el("div", "facts-line"); f.append(el("span", "pill-sm", LCAT[p.category] || "Service")); if (p.price_usd != null) f.append(el("strong", null, Number(p.price_usd) ? "$" + Number(p.price_usd).toLocaleString("en-US") : "Free")); a.append(f); }
+    if (p.kind === "spot") { const f = el("div", "facts-line"); f.append(el("span", "pill-sm", SCAT[p.category] || "Spot")); if (p.map_url) { const m = el("a", "map-link", "Open in Maps"); m.href = p.map_url; m.target = "_blank"; m.rel = "nofollow noopener ugc"; f.append(m); } a.append(f); }
+    if (p.kind === "activity" && p.starts_at) {
+      const f = el("div", "act-box");
+      const when = new Date(p.starts_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      f.append(el("strong", null, when), el("span", null, "Meet: " + (p.meet_place || "")));
+      const going = (p.join_count || 0) + 1;
+      f.append(el("span", null, p.capacity ? `${going} of ${p.capacity} going` : `${going} going`));
+      a.append(f);
+    }
     if (p.kind === "buddy" && (p.travel_from || p.travel_to)) a.append(el("div", "facts-line", "Dates: " + [p.travel_from && fmtDate(p.travel_from), p.travel_to && fmtDate(p.travel_to)].filter(Boolean).join(" – ")));
     const t = el("p", "text" + (p.body.length > 420 ? " clip" : ""), p.body); a.append(t);
     const acts = el("div", "post-actions");
     const btn = (label, fn, cls) => { const b = el("button", cls || "", label); b.type = "button"; b.addEventListener("click", fn); acts.append(b); return b; };
     if (p.body.length > 420) btn("Read more", e => { t.classList.toggle("clip"); e.target.textContent = t.classList.contains("clip") ? "Read more" : "Show less"; });
+    if (p.kind === "activity" && p.starts_at && new Date(p.starts_at) > new Date() && !(me && p.author && p.author.id === me.id)) {
+      const joined = myJoins.has(p.id), full = p.capacity && (p.join_count || 0) + 1 >= p.capacity;
+      const jb = btn(joined ? "Leave" : full ? "Full" : "Join", async () => {
+        if (!me) return needSignIn("Sign in to join activities.");
+        jb.disabled = true;
+        const r = myJoins.has(p.id) ? await sb.from("activity_joins").delete().eq("post_id", p.id).eq("member", me.id) : await sb.from("activity_joins").insert({ post_id: p.id });
+        jb.disabled = false;
+        if (r.error) return toast(friendly(r.error));
+        if (myJoins.has(p.id)) { myJoins.delete(p.id); toast("You've left this activity."); } else { myJoins.add(p.id); toast("You're in! Message the host to say hi."); track("activity_join", { city: p.city }); }
+        renderPosts(true);
+      }, joined ? "" : "primary-act");
+      if (full && !joined) jb.disabled = true;
+    }
     const rb = btn(p.reply_count ? `Replies (${p.reply_count})` : "Reply", () => toggleReplies(a, p, rb));
-    if (!me || (p.author && p.author.id !== me.id)) btn("Message", () => me ? openThread(p.author.id) : needSignIn("Sign in to message travelers."));
+    if (!me || (p.author && p.author.id !== me.id)) btn(p.kind === "listing" ? "Message seller" : p.kind === "activity" ? "Message host" : "Message", () => me ? openThread(p.author.id) : needSignIn("Sign in to message travelers."));
     btn("Share", () => sharePost(p));
     if (me && p.author && p.author.id === me.id || (myProfile && myProfile.is_admin)) btn("Delete", () => deletePost(p, a), "danger");
     else btn("Report", () => me ? report({ post_id: p.id }) : needSignIn("Sign in to report a post."), "danger");
@@ -878,7 +962,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   function setRating(n) { curRating = n; [...sp.children].forEach((b, i) => { b.classList.toggle("on", i < n); b.setAttribute("aria-checked", i === n - 1); }); }
   function setKind(k) {
     curKind = k; [...kp.children].forEach(b => b.setAttribute("aria-checked", b.dataset.k === k));
-    $("#rate-wrap").hidden = k !== "review"; $("#dates-wrap").hidden = k !== "buddy";
+    $("#rate-wrap").hidden = k !== "review"; $("#review-extra").hidden = k !== "review"; $("#dates-wrap").hidden = k !== "buddy"; $("#listing-extra").hidden = k !== "listing"; $("#spot-extra").hidden = k !== "spot"; $("#activity-extra").hidden = k !== "activity";
+    if (k === "activity" && !$("#p-adate").value) { const d = new Date(Date.now() + 2 * 86400000); $("#p-adate").value = d.toISOString().slice(0, 10); }
     $("#p-title").placeholder = PH[k][0]; $("#p-body").placeholder = PH[k][1];
   }
   function openCompose(k) {
@@ -896,15 +981,24 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if (body.length < 10) { say("Write a little more (at least 10 characters)."); return $("#p-body").focus(); }
     if (curKind === "review" && !curRating) return say("Choose a rating from 1 to 5 stars.");
     const row = { kind: curKind, city: $("#p-city").value, title, body };
-    if (curKind === "review") row.rating = curRating;
+    if (curKind === "review") { row.rating = curRating; const pl = $("#p-place").value.trim(); if (pl) row.place = pl.slice(0, 80); row.solo_female_ok = $("#p-solo-f").checked; }
     if (curKind === "buddy") { row.travel_from = $("#p-from").value || null; row.travel_to = $("#p-to").value || null; if (row.travel_from && row.travel_to && row.travel_to < row.travel_from) return say("The end date is before the start date."); }
+    if (curKind === "listing") { row.category = $("#p-lcat").value; const pr = $("#p-price").value; if (pr !== "") row.price_usd = Math.max(0, Number(pr)); }
+    if (curKind === "spot") { row.category = $("#p-scat").value; const mu = $("#p-map").value.trim(); if (mu) { if (!/^https:\/\/(www\.google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)\//.test(mu)) return say("Use a Google Maps share link, or leave it empty."); row.map_url = mu; } }
+    if (curKind === "activity") {
+      const d = $("#p-adate").value, t = $("#p-atime").value || "17:00", mp = $("#p-meet").value.trim();
+      if (!d) return say("Pick a date for the activity.");
+      if (mp.length < 3) { say("Add a public meeting point."); return $("#p-meet").focus(); }
+      const when = new Date(d + "T" + t); if (!(when > new Date())) return say("Pick a time in the future.");
+      row.starts_at = when.toISOString(); row.meet_place = mp; if ($("#p-cap").value) row.capacity = Number($("#p-cap").value);
+    }
     const b = $("#p-send"); b.disabled = true; b.textContent = "Posting…";
-    const { error } = await sb.from("posts").insert(row);
+    const { data: saved, error } = await sb.from("posts").insert(row).select("status").single();
     b.disabled = false; b.textContent = "Post";
     if (error) return say(friendly(error));
     track("community_post", { kind: curKind, city: row.city });
-    $("#p-title").value = ""; $("#p-body").value = ""; $("#p-from").value = ""; $("#p-to").value = "";
-    closeDlg($("#compose-dlg")); toast("Posted. Thanks for sharing!");
+    $("#p-title").value = ""; $("#p-body").value = ""; $("#p-from").value = ""; $("#p-to").value = ""; $("#p-place").value = ""; $("#p-solo-f").checked = false; $("#p-price").value = ""; $("#p-map").value = ""; $("#p-meet").value = ""; $("#p-adate").value = "";
+    closeDlg($("#compose-dlg")); toast(saved && saved.status === "review" ? "Thanks! Your listing goes live after a quick check by our team." : "Posted. Thanks for sharing!");
     filterKind = ""; filterCity = ""; $("#city-filter").value = ""; document.querySelectorAll("#kind-chips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.kind === ""));
     renderPosts(true); $("#feed").scrollIntoView({ behavior: "smooth" });
   });
@@ -987,7 +1081,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   // Deep link to a post (#post-123): show it on top
   async function showLinkedPost() {
     const m = location.hash.match(/^#post-(\d+)$/); if (!m) return;
-    const { data } = await sb.from("posts").select("id,kind,city,title,body,rating,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").eq("id", m[1]).maybeSingle();
+    const { data } = await sb.from("posts").select("id,kind,city,title,body,rating,place,solo_female_ok,status,category,price_usd,map_url,starts_at,meet_place,capacity,join_count,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").eq("id", m[1]).maybeSingle();
     if (!data) return;
     const c = postCard(data); c.style.borderColor = "var(--pink)"; $("#posts").prepend(c); c.scrollIntoView({ behavior: "smooth", block: "center" });
   }
