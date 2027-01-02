@@ -336,6 +336,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .more-cities a:hover{border-color:var(--pink);color:var(--pink)}
 .card .free{font-size:.82rem;color:var(--ok);font-weight:600;margin-top:6px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
 </style>
 <style>
 /* tour booking dialog */
@@ -461,7 +462,142 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .held{padding:8px 12px;border-radius:10px;background:#FFF4DE;color:#8A5A00;font-size:.86rem;font-weight:600;margin:6px 0}
 .post-actions .primary-act{background:var(--pink);color:#fff;border-color:var(--pink)}
 .activity-extra{display:grid;gap:10px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
+/* ---- Trust, social and hosting ---- */
+.ctabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1.5px solid var(--line);margin-bottom:22px;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctabs a{flex:none;padding:12px 16px;font:700 .98rem var(--head);color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.ctabs a:hover{color:var(--ink)}
+.ctabs a[aria-current="page"]{color:var(--pink);border-bottom-color:var(--pink)}
+.filter-row{flex-wrap:wrap}
+.filter-row input{font:inherit;padding:8px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);min-width:0;width:220px;max-width:100%}
+.mfilters{margin:4px 0 16px}
+.mfilters .check{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:var(--ink)}
+.msearch{display:flex;gap:10px;margin-bottom:14px}
+.msearch input{flex:1;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);min-width:0}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mgrid>.empty{grid-column:1/-1}
+.mcard{display:grid;gap:10px;align-content:start;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s}
+button.mcard:hover{border-color:var(--pink);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.mcard.hang{cursor:default}
+.mc-head{display:flex;gap:12px;align-items:center;min-width:0}
+.mc-head .who{min-width:0;display:grid}
+.mc-head strong{font-family:var(--head);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mc-bio{margin:0;color:var(--muted);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mc-foot{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.84rem;font-weight:600}
+.mc-foot span+span::before{content:"·";margin-right:10px}
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.lg{width:54px;height:54px;font-size:1.2rem}
+.avatar.xl{width:84px;height:84px;font-size:1.8rem}
+.vbadge{display:inline-flex;align-items:center;gap:4px;font:700 .72rem var(--body);color:#0B6B4F;background:#DDF5EC;border-radius:999px;padding:2px 8px 2px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.vbadge::before{content:"";width:12px;height:12px;border-radius:50%;background:#0F8A65 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vbadge{background:#0F3B2E;color:#7BE0BD}}
+.host-pill{justify-self:start;display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--muted)}
+.host-pill.h-yes{background:var(--ok-soft);color:var(--ok)}
+.host-pill.h-maybe{background:#FFF4DE;color:#8A5A00}
+.host-pill.h-meetup{background:#E8F0FF;color:#2A55B5}
+#me-status{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0}
+#me-status .host-pill{margin-left:auto}
+.av-btn,.name-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.name-btn:hover{color:var(--pink);text-decoration:underline}
+.post-head strong{display:flex!important;align-items:center;flex-wrap:wrap}
+.in-group{justify-self:start;background:var(--pink-soft);color:var(--pink);border:0;border-radius:999px;font:700 .78rem var(--body);padding:4px 10px;cursor:pointer;margin-top:-4px}
+.sold{font-weight:800;color:#B3261E;font-size:.85rem}
+.pinkb{background:var(--pink);color:#fff}
+.tdlg.wide{width:min(720px,calc(100vw - 24px))}
+.mprof{display:grid;gap:14px;padding:0 4px 6px}
+.mp-top{display:flex;gap:18px;align-items:center}
+.mp-id{display:grid;gap:6px;min-width:0}
+.mp-id h3{font-size:1.5rem;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.mp-id p{margin:0}
+.mp-facts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mp-facts .rc{font-weight:700;font-size:.9rem}
+.mp-actions{display:flex;gap:10px;flex-wrap:wrap}
+.mprof h4{font:800 1rem var(--head);margin-top:6px}
+.mp-bio{margin:0;white-space:pre-line;line-height:1.55}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mp-grid h4{margin:0 0 8px}
+.mini-chips{display:flex;gap:6px;flex-wrap:wrap}
+.mchip{font-size:.82rem;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--pink-soft);color:var(--pink)}
+.mchip.lt{background:var(--soft);color:var(--ink)}
+.mp-host{background:var(--soft);border-radius:var(--r);padding:16px;display:grid;gap:8px}
+.mp-host h4{margin:0}
+.refs{display:grid;gap:12px}
+.ref{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:8px;border-left:4px solid var(--line)}
+.ref.t-positive{border-left-color:var(--ok)}.ref.t-negative{border-left-color:#B3261E}.ref.t-neutral{border-left-color:#C9A227}
+.ref p{margin:0;white-space:pre-line}
+.tone-tag{margin-left:auto;font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 9px;flex:none}
+.tone-tag.t-positive{background:var(--ok-soft);color:var(--ok)}.tone-tag.t-negative{background:#FDE7E6;color:#B3261E}.tone-tag.t-neutral{background:#FFF4DE;color:#8A5A00}
+.ref-resp{background:var(--soft);border-radius:var(--r-sm);padding:10px 12px;font-size:.92rem}
+.ref-resp p{margin:4px 0 0}
+.mp-foot{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.link.danger,.link.danger:hover{color:#B3261E}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 6px}
+.ptabs button{font:700 .9rem var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+fieldset.pt{border:0;margin:0;padding:0;display:grid;gap:14px;min-width:0}
+.photo-row{display:flex;gap:16px;align-items:center}
+.photo-row p{margin:6px 0 0}
+.file-btn{cursor:pointer;display:inline-flex}
+.flabel{display:block;font-weight:700;font-size:.92rem;margin-bottom:8px}
+.tchips{display:flex;gap:6px;flex-wrap:wrap}
+.tchip{font:600 .86rem var(--body);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tchip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.radios{display:grid;gap:8px}
+.radio{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--pink);background:var(--pink-soft)}
+.radio input{margin-top:3px;accent-color:var(--pink)}
+.radio span{display:grid}
+.radio small{color:var(--muted);font-size:.85rem}
+.blocked-list{display:grid;gap:8px}
+.brow{display:flex;gap:10px;align-items:center}
+.brow .link{margin-left:auto}
+.tone-pick{display:flex;gap:10px;flex-wrap:wrap}
+.tone-pick label{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+.tone-pick label:has(input:checked){border-color:var(--pink);background:var(--pink-soft);color:var(--pink)}
+.tone-pick input{accent-color:var(--pink)}
+.stays{display:grid;gap:12px;max-height:min(70vh,640px);overflow:auto;padding:2px}
+.stay{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:8px}
+.stay .text{margin:0;white-space:pre-line}
+.spill{margin-left:auto;font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 9px;flex:none;background:var(--soft);color:var(--muted)}
+.spill.s-pending{background:#FFF4DE;color:#8A5A00}.spill.s-accepted{background:var(--ok-soft);color:var(--ok)}.spill.s-declined{background:#FDE7E6;color:#B3261E}
+.hg-form h3{font-size:1.15rem}
+.hg-btns{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cgrid>.empty{grid-column:1/-1}
+.club{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:8px;align-content:start}
+.club p{margin:0;color:var(--muted);font-size:.93rem}
+.club-head{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.club-head h3{font-size:1.08rem}
+.pill-sm.wo{background:#F0E8FF;color:#6B3FB5}
+.th-name{font:700 1rem var(--head)}
+.th-blocked{padding:12px;text-align:center}
+@media (max-width:560px){.mp-top{flex-direction:column;align-items:flex-start}.msearch{flex-direction:column}.avatar.xl{width:72px;height:72px}}
+.tdlg label.radio{display:flex;gap:10px;align-items:flex-start}
+.tdlg label.check{display:flex;gap:10px;align-items:flex-start}
+.tdlg .radio input,.tdlg .check input,.tdlg .tone-pick input{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0}
+.tdlg .tone-pick label{display:inline-flex;gap:6px;align-items:center}
+.tdlg .file-btn{display:inline-flex;align-items:center;gap:6px;font-size:.92rem}
+.tdlg .file-btn input{position:absolute;width:1px;height:1px;opacity:0}
+.mfilters .check input{width:18px;height:18px}
+.hg-form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.hg-form input,.hg-form select{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);min-width:0;width:100%}
+.hg-form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.hg-form .two{grid-template-columns:1fr}}
+.mprof{padding:0 24px 24px}
+button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--pink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mc-foot{display:grid;gap:2px}
+.mc-foot span+span::before{content:none}
+#stays-dlg .ptabs,#stays-dlg .stays{padding-left:22px;padding-right:22px}
+#stays-dlg .stays{padding-bottom:22px}
+
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.82rem;margin:4px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-mode{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:999px;padding:4px;gap:4px}
+.auth-mode button{font:700 .88rem var(--body);border:0;border-radius:999px;padding:8px 10px;background:none;color:var(--muted);cursor:pointer}
+.auth-mode button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.email-in input[type=password]{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--bg);color:var(--ink);width:100%}
+.auth-help{margin:0;font-size:.82rem}
 </style>
 </head>
 <body>
@@ -520,8 +656,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <div class="in">
         <span class="kicker">Traveliaz community</span>
         <h1 id="c-title">The Egypt solo traveler community</h1>
-        <p style="margin-top:10px;font-size:1.08rem">Share stories and honest reviews, recommend your favourite local spots, join activities with other solo travelers, find a travel buddy, and buy or offer local services.</p>
-        <div class="cta-row"><button class="btn btn-primary" type="button" data-compose="story">Share your experience</button><button class="btn hero-ghost" type="button" data-compose="activity">Start an activity</button></div>
+        <p style="margin-top:10px;font-size:1.08rem">Stay with a local host, meet travelers who are around right now, join groups, find a travel buddy, share honest reviews and buy or offer services. Verified profiles and references help you choose who to trust.</p>
+        <div class="cta-row"><a class="btn btn-primary" href="#members" data-tab-go="members">Find a host or local</a><a class="btn hero-ghost" href="#hangouts" data-tab-go="hangouts">Who's around now</a><button class="btn hero-ghost" type="button" data-compose="story">Share your experience</button></div>
       </div>
     </section>
   </div>
@@ -530,12 +666,16 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     <div class="wrap">
       <h2 id="how-title" class="sr-only">How the community works</h2>
       <div class="values">
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-bed"/></svg></div><h3>Stay with a local</h3><p>Members who host offer a free sofa or spare room for a few nights. Send a stay request, and the host accepts or declines.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><h3>Verified profiles and references</h3><p>Read what other travelers wrote after staying with or meeting someone, and look for the Verified badge: we checked their ID on a video call.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><h3>Hangouts</h3><p>In town today? Say you're around for a coffee or a walk and see who else is free. Only your city and area are shown, never your exact location.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-group"/></svg></div><h3>Groups</h3><p>Join groups for solo women, divers, budget backpackers, photographers, food lovers and more, or start your own.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-heart"/></svg></div><h3>Stories and reviews</h3><p>Write about the hostel, tour or city you just visited and rate it out of five, so the next traveler knows what to expect.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-pin"/></svg></div><h3>Questions and tips</h3><p>Ask anything about Egypt, from airport transfers to safe neighbourhoods, and answer what you know.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-group"/></svg></div><h3>Travel buddies</h3><p>Post your dates and route, then message other members privately to share a felucca, a taxi or a sunrise.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-clock"/></svg></div><h3>Activities together</h3><p>Host or join a walking tour, a koshary dinner or a sunset felucca. Pick a time and a public meeting point, and others join you.</p></div>
         <div class="value"><div class="ic"><svg class="icon"><use href="#i-pin"/></svg></div><h3>Local spots</h3><p>Recommend the best food, cafés, viewpoints and hidden gems in each city, with a map link so others can find them.</p></div>
-        <div class="value"><div class="ic"><svg class="icon"><use href="#i-tag"/></svg></div><h3>Local marketplace</h3><p>Guides, drivers, photographers and makers can offer a service or product, and travelers message them directly.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-tag"/></svg></div><h3>Marketplace</h3><p>Locals and travelers can offer a service or sell something: guiding, photography, lessons, travel gear or a shared ride. Buyers leave the seller a reference.</p></div>
       </div>
     </div>
   </section>
@@ -543,6 +683,13 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   <section class="block" id="feed" aria-labelledby="feed-title">
     <div class="wrap comm">
       <div class="comm-main">
+        <nav class="ctabs" aria-label="Community sections" id="ctabs">
+          <a href="#feed" data-tab-go="feed" aria-current="page">Feed</a>
+          <a href="#members" data-tab-go="members">Members and hosts</a>
+          <a href="#hangouts" data-tab-go="hangouts">Hangouts</a>
+          <a href="#groups" data-tab-go="groups">Groups</a>
+        </nav>
+        <div class="cpanel" id="panel-feed">
         <div class="sec-head" style="margin-bottom:14px"><div><h2 id="feed-title">Latest from travelers</h2><p>Real posts from members. Sign in to post, reply or send a message.</p></div><button class="btn btn-primary" type="button" data-compose="story">New post</button></div>
         <div class="chips" role="group" aria-label="Filter by type" id="kind-chips">
           <button class="chip" type="button" data-kind="" aria-pressed="true">All</button>
@@ -555,9 +702,59 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
           <button class="chip" type="button" data-kind="spot" aria-pressed="false">Local spots</button>
           <button class="chip" type="button" data-kind="listing" aria-pressed="false">Marketplace</button>
         </div>
-        <div class="filter-row"><label for="city-filter">City</label><select id="city-filter"><option value="">All of Egypt</option></select></div>
+        <div class="filter-row"><label for="city-filter">City</label><select id="city-filter"><option value="">All of Egypt</option></select><label for="club-filter">Group</label><select id="club-filter"><option value="">All posts</option></select></div>
         <div id="posts" class="posts" aria-live="polite"><p class="empty">Loading posts…</p></div>
         <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost" type="button" id="more" hidden>Show more posts</button></div>
+        </div>
+
+        <div class="cpanel" id="panel-members" hidden>
+          <span id="members" class="anchor" aria-hidden="true"></span>
+          <div class="sec-head" style="margin-bottom:14px"><div><h2>Members and hosts</h2><p>Find someone to stay with, meet for a coffee or travel with. Hosts offer a free place to sleep: no money changes hands.</p></div></div>
+          <form class="msearch" id="msearch" role="search">
+            <label for="m-q" class="sr-only">Search members</label>
+            <input id="m-q" type="search" maxlength="60" placeholder="City, country, language or interest" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="chips" role="group" aria-label="Show" id="m-mode">
+            <button class="chip" type="button" data-mode="" aria-pressed="true">Everyone</button>
+            <button class="chip" type="button" data-mode="host" aria-pressed="false">Hosting</button>
+            <button class="chip" type="button" data-mode="meet" aria-pressed="false">Happy to meet up</button>
+          </div>
+          <div class="filter-row mfilters">
+            <label class="check"><input type="checkbox" id="m-verified"> Verified only</label>
+            <label class="check"><input type="checkbox" id="m-same"> Same gender only</label>
+          </div>
+          <p class="status" id="m-status" hidden></p>
+          <div class="mgrid" id="mgrid" aria-live="polite"><p class="empty">Loading members…</p></div>
+          <div style="text-align:center;margin-top:18px"><button class="btn btn-ghost" type="button" id="m-more" hidden>Show more members</button></div>
+        </div>
+
+        <div class="cpanel" id="panel-hangouts" hidden>
+          <span id="hangouts" class="anchor" aria-hidden="true"></span>
+          <div class="sec-head" style="margin-bottom:14px"><div><h2>Hangouts</h2><p>Travelers and locals who are free right now. Say hi, pick a busy public place and enjoy the city together.</p></div></div>
+          <div class="side-card" id="hg-signin"><strong>Sign in to see who's around</strong><p class="sub">Hangouts are only visible to signed-in members, to keep them safe.</p><button class="btn btn-primary" type="button" data-signin>Sign in</button></div>
+          <form class="side-card hg-form" id="hg-form" hidden>
+            <h3 id="hg-title">I'm around</h3>
+            <div class="two">
+              <label>City<input id="hg-city" maxlength="60" required placeholder="Cairo"></label>
+              <label>Area <small>(optional)</small><input id="hg-area" maxlength="60" placeholder="Downtown"></label>
+            </div>
+            <label>What do you feel like doing?<input id="hg-plan" maxlength="140" required placeholder="Coffee and a walk around Khan el-Khalili"></label>
+            <div class="two">
+              <label>For the next<select id="hg-for"><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="4">4 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></label>
+              <div class="hg-btns"><button class="btn btn-primary" type="submit" id="hg-go">Show me as around</button><button class="btn btn-ghost" type="button" id="hg-end" hidden>I'm not around anymore</button></div>
+            </div>
+            <p class="sub">Only your city, area and plan are shown. Leave phone numbers out: members message you here.</p>
+          </form>
+          <div class="filter-row" style="margin-top:18px"><label for="hg-filter">City</label><input id="hg-filter" maxlength="60" placeholder="Any city"></div>
+          <div class="mgrid" id="hg-list" aria-live="polite"></div>
+        </div>
+
+        <div class="cpanel" id="panel-groups" hidden>
+          <span id="groups" class="anchor" aria-hidden="true"></span>
+          <div class="sec-head" style="margin-bottom:14px"><div><h2>Groups</h2><p>Meet people who travel like you. Join a group to post in it and see its posts in the feed.</p></div><button class="btn btn-primary" type="button" id="club-new">Start a group</button></div>
+          <div class="cgrid" id="clubs"><p class="empty">Loading groups…</p></div>
+        </div>
       </div>
 
       <aside class="comm-side" aria-label="Your account">
@@ -565,20 +762,32 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
           <h3>Join the community</h3>
           <p class="sub">Free for every traveler. We never show your email.</p>
           <div class="auth-btns">
-            <button class="btn btn-google" type="button" id="g-in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4 9.6-9.7 0-.7-.1-1.2-.2-1.7z"/></svg>Continue with Google</button>
+            <button class="btn btn-google" type="button" id="g-in" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.6 3.8-5.5 3.8-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.2.8 3.9 1.5l2.7-2.6C16.9 3 14.7 2 12 2 6.5 2 2 6.5 2 12s4.5 10 10 10c5.8 0 9.6-4 9.6-9.7 0-.7-.1-1.2-.2-1.7z"/></svg>Continue with Google</button>
+            <div class="or" id="g-or" hidden><span>or use your email</span></div>
+            <div class="auth-mode" role="tablist" aria-label="Email sign-in">
+              <button type="button" role="tab" data-am="up" aria-selected="true">Create account</button>
+              <button type="button" role="tab" data-am="in" aria-selected="false">Sign in</button>
+            </div>
             <form id="email-in" class="email-in" novalidate>
               <label for="e-addr" class="sr-only">Email address</label>
               <input id="e-addr" type="email" autocomplete="email" placeholder="you@example.com" required>
-              <button class="btn btn-ghost" type="submit">Email me a sign-in link</button>
+              <label for="e-pass" class="sr-only">Password</label>
+              <input id="e-pass" type="password" autocomplete="new-password" placeholder="Password (at least 8 characters)" minlength="8" required>
+              <button class="btn btn-primary" type="submit" id="e-go">Create my account</button>
             </form>
+            <p class="sub auth-help" id="auth-help">No password yet? <button class="link" type="button" id="e-link">Email me a sign-in link</button>. Forgot it? Email <a href="mailto:info@traveliaz.com?subject=Reset%20my%20Traveliaz%20password">info@traveliaz.com</a> from the address you signed up with.</p>
             <p class="status" id="auth-status" hidden></p>
           </div>
         </div>
         <div class="side-card" id="me" hidden>
           <div class="me-row"><span class="avatar" id="me-av"></span><div><strong id="me-name"></strong><div class="sub" id="me-country"></div></div></div>
+          <p class="sub" id="me-status"></p>
           <div class="side-btns">
             <button class="btn btn-primary" type="button" id="open-msgs">Messages <span class="badge" id="unread" hidden></span></button>
-            <button class="btn btn-ghost" type="button" id="edit-profile">Edit profile</button>
+            <button class="btn btn-ghost" type="button" id="open-stays">My stays <span class="badge pinkb" id="stays-n" hidden></span></button>
+            <button class="btn btn-ghost" type="button" id="view-me">View my profile</button>
+            <button class="btn btn-ghost" type="button" id="edit-profile">Edit profile and hosting</button>
+            <button class="btn btn-ghost" type="button" id="get-verified">Get verified</button>
             <button class="btn btn-ghost" type="button" id="sign-out">Sign out</button>
           </div>
         </div>
@@ -590,10 +799,28 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
             <li>Selling goes in the Marketplace only. No alcohol, drugs, sexual services, weapons, fake documents, antiquities or gambling: these are blocked automatically.</li>
             <li>Agree prices in messages before you meet, and never pay a stranger in advance.</li>
             <li>Keep phone numbers, passports and money out of public posts. Meet new buddies and activity groups in public places.</li>
+            <li>Hosting is always free. Never ask a guest or host for money, and report anyone who does.</li>
+            <li>Before a stay, read the host's references, prefer verified members, tell someone where you'll be and keep a backup hostel.</li>
+            <li>References must be honest and about real stays or meetups. Block anyone who makes you uncomfortable.</li>
           </ul>
           <p class="sub">Use Report on anything that breaks these rules. The Traveliaz team reviews every report.</p>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <section class="block" id="safety" aria-labelledby="safe-title" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="safe-title">Staying with a host safely</h2><p>Free stays are one of the best ways to meet people. A little care makes them safe too.</p></div></div>
+      <div class="values">
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-shield"/></svg></div><h3>Check before you go</h3><p>Read every reference, especially from travelers like you. Prefer verified members, and ask questions in messages before you commit.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-bed"/></svg></div><h3>Always have a backup</h3><p>Save the address of a hostel near your host, just in case. If anything feels wrong, leave. You never owe a host your stay.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-pin"/></svg></div><h3>Tell someone</h3><p>Send your host's name, address and your dates to a friend or family member. Use the trip planner to share your route.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-group"/></svg></div><h3>Women travelling solo</h3><p>Women can choose women-only hosting and the same-gender filter once verified, and join the private Solo women in Egypt group.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-heart"/></svg></div><h3>Keep it free and fair</h3><p>Stays are free. Say thank you with a meal, a story or help around the house, not money. Report anyone who asks to be paid.</p></div>
+        <div class="value"><div class="ic"><svg class="icon"><use href="#i-check"/></svg></div><h3>Leave a reference</h3><p>After a stay, write an honest reference. Stay references stay hidden until you have both written one, or for 14 days.</p></div>
+      </div>
+      <p class="sub" style="margin-top:14px">In an emergency in Egypt, call the Tourist Police on 126, the police on 122 or an ambulance on 123. Then tell us through Report so we can act on the member's account.</p>
     </div>
   </section>
 </main>
@@ -605,6 +832,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     <div class="kind-pick" role="radiogroup" aria-label="Type of post" id="kind-pick"></div>
     <div class="two">
       <label>City<select id="p-city" required></select></label>
+      <label>Post in<select id="p-club"><option value="">Everyone</option></select></label>
       <label id="rate-wrap" hidden>Your rating
         <span class="star-pick" role="radiogroup" aria-label="Rating out of 5" id="star-pick"></span>
       </label>
@@ -615,9 +843,9 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       <label class="check"><input type="checkbox" id="p-solo-f"> I'm a woman travelling solo and I'd recommend this place to other women</label>
     </div>
     <div class="two" id="listing-extra" hidden>
-      <label>Category<select id="p-lcat"><option value="tour guide">Tour guide</option><option value="transport">Driver or transport</option><option value="photography">Photography</option><option value="accommodation">Room or stay</option><option value="food">Food and cooking</option><option value="crafts">Crafts and souvenirs</option><option value="lessons">Lessons and classes</option><option value="other">Something else</option></select></label>
+      <label>Category<select id="p-lcat"><option value="tour guide">Tour guide</option><option value="transport">Driver or transport</option><option value="photography">Photography</option><option value="accommodation">Room or stay</option><option value="food">Food and cooking</option><option value="crafts">Crafts and souvenirs</option><option value="lessons">Lessons and classes</option><option value="gear">Travel gear (used or new)</option><option value="rideshare">Shared ride</option><option value="skills">Skills and freelance</option><option value="other">Something else</option></select></label>
       <label>Price in USD <small>(optional)</small><input id="p-price" type="number" min="0" max="100000" step="1" inputmode="decimal" placeholder="25"></label>
-      <p class="sub" style="grid-column:1/-1">Listings are checked automatically. Alcohol, drugs, sexual services, weapons, fake documents, antiquities and gambling are not allowed. Some listings wait for a quick check by our team. Travelers will message you here, so leave phone numbers out.</p>
+      <p class="sub" style="grid-column:1/-1">Travelers and locals can both sell. Listings are checked automatically. Alcohol, drugs, sexual services, weapons, fake documents, antiquities and gambling are not allowed. Some listings wait for a quick check by our team. Travelers will message you here, so leave phone numbers out.</p>
     </div>
     <div class="two" id="spot-extra" hidden>
       <label>Type of place<select id="p-scat"><option value="food">Food</option><option value="cafe">Café</option><option value="sight">Sight</option><option value="viewpoint">Viewpoint</option><option value="beach">Beach</option><option value="shopping">Shopping</option><option value="hidden gem">Hidden gem</option></select></label>
@@ -645,16 +873,132 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   </form>
 </dialog>
 
-<!-- Profile -->
-<dialog class="tdlg cdlg" id="profile-dlg" aria-labelledby="profile-title">
+<!-- Profile editor -->
+<dialog class="tdlg cdlg wide" id="profile-dlg" aria-labelledby="profile-title">
   <form id="profile" class="cform" novalidate>
     <div class="dlg-head"><h3 id="profile-title">Your traveler profile</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
-    <p class="sub">Other members see your name, country and short bio. Your email stays private.</p>
-    <label>Display name<input id="f-name" maxlength="40" required></label>
-    <label>Home country<input id="f-country" maxlength="40" placeholder="Germany"></label>
-    <label>About you<textarea id="f-bio" rows="3" maxlength="280" placeholder="Backpacking Egypt for three weeks in March. Love diving and street food."></textarea></label>
+    <div class="ptabs" role="tablist" id="ptabs">
+      <button type="button" role="tab" data-pt="about" aria-selected="true">About you</button>
+      <button type="button" role="tab" data-pt="host" aria-selected="false">Hosting</button>
+      <button type="button" role="tab" data-pt="safety" aria-selected="false">Privacy and safety</button>
+    </div>
+    <fieldset class="pt" id="pt-about">
+      <legend class="sr-only">About you</legend>
+      <div class="photo-row"><span class="avatar xl" id="f-av"></span><div><label class="btn btn-ghost file-btn">Add a photo<input type="file" id="f-photo" accept="image/jpeg,image/png,image/webp" class="sr-only"></label><button class="link" type="button" id="f-photo-rm" hidden>Remove photo</button><p class="sub">A clear photo of your face helps hosts and travelers trust you.</p></div></div>
+      <label>Display name<input id="f-name" maxlength="40" required></label>
+      <div class="two">
+        <label>Home country<input id="f-country" maxlength="40" placeholder="Germany"></label>
+        <label>Home city<input id="f-city" maxlength="60" placeholder="Berlin"></label>
+      </div>
+      <label>About you<textarea id="f-bio" rows="3" maxlength="280" placeholder="Backpacking Egypt for three weeks in March. Love diving and street food."></textarea></label>
+      <label>Languages you speak <small>(separate with commas)</small><input id="f-langs" maxlength="200" placeholder="English, Arabic, French"></label>
+      <div><span class="flabel">Interests</span><div class="tchips" id="f-ints"></div></div>
+      <label>Countries you've visited <small>(separate with commas)</small><input id="f-visited" maxlength="900" placeholder="Egypt, Jordan, Morocco"></label>
+    </fieldset>
+    <fieldset class="pt" id="pt-host" hidden>
+      <legend class="sr-only">Hosting</legend>
+      <p class="sub">Hosting on Traveliaz is always free. You choose who stays and can change this any time.</p>
+      <div class="radios" id="f-hosting">
+        <label class="radio"><input type="radio" name="hosting" value="yes"> <span><b>Accepting guests</b><small>Travelers can send you stay requests.</small></span></label>
+        <label class="radio"><input type="radio" name="hosting" value="maybe"> <span><b>Maybe</b><small>You might host. Travelers can still ask.</small></span></label>
+        <label class="radio"><input type="radio" name="hosting" value="meetup"> <span><b>Can't host, happy to meet up</b><small>Show travelers you're up for a coffee or a walk.</small></span></label>
+        <label class="radio"><input type="radio" name="hosting" value="no"> <span><b>Not now</b><small>Nobody can send you stay requests.</small></span></label>
+      </div>
+      <div id="host-extra">
+        <div class="two">
+          <label>Where guests sleep<select id="f-space"><option value="private room">Private room</option><option value="shared room">Shared room</option><option value="sofa">Sofa</option><option value="floor">Floor or mattress</option></select></label>
+          <label>Guests at a time<select id="f-max"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        </div>
+        <label>About your place and house rules <small>(signed-in members only)</small><textarea id="f-hnotes" rows="3" maxlength="800" placeholder="Quiet flat in Zamalek, 5 minutes from the metro. No smoking inside. I work days, so evenings are best."></textarea></label>
+        <label class="check"><input type="checkbox" id="f-vonly"> Only accept requests from verified members</label>
+        <label class="check"><input type="checkbox" id="f-wonly"> Only host women <small id="f-wonly-hint">(choose "Woman" under Privacy and safety to turn this on)</small></label>
+      </div>
+    </fieldset>
+    <fieldset class="pt" id="pt-safety" hidden>
+      <legend class="sr-only">Privacy and safety</legend>
+      <label>Gender <small>(private)</small><select id="f-gender"><option value="">Prefer not to say</option><option value="woman">Woman</option><option value="man">Man</option><option value="nonbinary">Non-binary</option></select></label>
+      <p class="sub">Never shown on your profile. It's only used for women-only groups, women-only hosting and the same-gender filter. Changing it after you're verified removes your Verified badge.</p>
+      <label class="check"><input type="checkbox" id="f-notify"> Email me about new messages, stay requests and references</label>
+      <div><span class="flabel">Blocked members</span><div id="f-blocked" class="blocked-list"><p class="sub">Nobody blocked.</p></div></div>
+    </fieldset>
     <p class="status" id="f-status" hidden></p>
-    <div class="dlg-foot"><button class="btn btn-primary" type="submit">Save profile</button></div>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="f-save">Save profile</button></div>
+  </form>
+</dialog>
+
+<!-- Member profile -->
+<dialog class="tdlg cdlg wide" id="member-dlg" aria-labelledby="mp-name">
+  <div class="dlg-head"><span></span><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="mprof" id="mprof"><p class="sub">Loading…</p></div>
+</dialog>
+
+<!-- Stay request -->
+<dialog class="tdlg cdlg" id="stay-dlg" aria-labelledby="stay-title">
+  <form id="stay-form" class="cform" novalidate>
+    <div class="dlg-head"><h3 id="stay-title">Ask to stay</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p class="sub" id="stay-host"></p>
+    <div class="two">
+      <label>Arrive<input type="date" id="s-arrive" required></label>
+      <label>Leave<input type="date" id="s-depart" required></label>
+    </div>
+    <label>People<select id="s-people"><option>1</option></select></label>
+    <label>Your message<textarea id="s-body" rows="5" maxlength="1500" required placeholder="Say who you are, why you're visiting and why you'd like to stay with them. Hosts say yes to personal messages."></textarea></label>
+    <p class="sub">Stays are free. Keep a backup hostel in case plans change: <a href="/destinations/" target="_blank" rel="noopener">find hostels</a>.</p>
+    <p class="status" id="s-status" hidden></p>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="s-send">Send request</button></div>
+  </form>
+</dialog>
+
+<!-- My stays -->
+<dialog class="tdlg cdlg wide" id="stays-dlg" aria-labelledby="stays-title">
+  <div class="dlg-head"><h3 id="stays-title">My stays</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="ptabs" role="tablist" id="stabs">
+    <button type="button" role="tab" data-st="in" aria-selected="true">Requests to me <span id="stays-in-n"></span></button>
+    <button type="button" role="tab" data-st="out" aria-selected="false">My requests</button>
+  </div>
+  <div id="stays-list" class="stays"><p class="sub">Loading…</p></div>
+</dialog>
+
+<!-- Reference -->
+<dialog class="tdlg cdlg" id="ref-dlg" aria-labelledby="ref-title">
+  <form id="ref-form" class="cform" novalidate>
+    <div class="dlg-head"><h3 id="ref-title">Write a reference</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <label>How do you know them?<select id="r-kind"></select></label>
+    <div><span class="flabel">Your experience</span>
+      <div class="tone-pick" role="radiogroup" id="r-tone">
+        <label><input type="radio" name="tone" value="positive"> Positive</label>
+        <label><input type="radio" name="tone" value="neutral"> Neutral</label>
+        <label><input type="radio" name="tone" value="negative"> Negative</label>
+      </div>
+    </div>
+    <label>Your reference<textarea id="r-body" rows="5" maxlength="1500" required placeholder="What was it like? Be honest and specific. Other travelers rely on this."></textarea></label>
+    <p class="sub" id="r-note">References are public and can't be edited. Stay references stay hidden until you've both written one, or for 14 days.</p>
+    <p class="status" id="r-status" hidden></p>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="r-send">Publish reference</button></div>
+  </form>
+</dialog>
+
+<!-- Verification -->
+<dialog class="tdlg cdlg" id="verify-dlg" aria-labelledby="verify-title">
+  <form id="verify-form" class="cform" novalidate>
+    <div class="dlg-head"><h3 id="verify-title">Get verified</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <p>We'll email you to set up a 5-minute video call. Show us a photo ID that matches your profile name and photo, and we add the Verified badge to your profile.</p>
+    <ul class="rules"><li>It's free.</li><li>We never keep a copy of your ID.</li><li>Verified women can use women-only hosting and the same-gender filter.</li></ul>
+    <label>When are you usually free? <small>(optional)</small><input id="v-note" maxlength="400" placeholder="Weekdays after 6 pm Cairo time"></label>
+    <p class="status" id="v-status" hidden></p>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit" id="v-send">Request verification</button></div>
+  </form>
+</dialog>
+
+<!-- New group -->
+<dialog class="tdlg cdlg" id="club-dlg" aria-labelledby="club-title">
+  <form id="club-form" class="cform" novalidate>
+    <div class="dlg-head"><h3 id="club-title">Start a group</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <label>Group name<input id="cl-name" maxlength="60" required placeholder="Sinai hikers"></label>
+    <label>What's it about?<textarea id="cl-about" rows="3" maxlength="400" required placeholder="Weekend hikes in Sinai and the Red Sea mountains. Share routes and find hiking buddies."></textarea></label>
+    <label class="check" id="cl-women-wrap"><input type="checkbox" id="cl-women"> Women only (only women can join and read it)</label>
+    <p class="status" id="cl-status" hidden></p>
+    <div class="dlg-foot"><button class="btn btn-ghost" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Create group</button></div>
   </form>
 </dialog>
 
@@ -664,8 +1008,9 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   <div class="msgs">
     <div class="convos" id="convos"><p class="empty">No conversations yet. Open a post and choose Message to say hello.</p></div>
     <div class="thread" id="thread" hidden>
-      <div class="thread-head"><button class="link back" type="button" id="back">← All</button><strong id="th-name"></strong></div>
+      <div class="thread-head"><button class="link back" type="button" id="back">← All</button><button class="link th-name" type="button" id="th-name" aria-label="View profile"></button></div>
       <div class="bubbles" id="bubbles" aria-live="polite"></div>
+      <p class="sub th-blocked" id="th-blocked" hidden>You can't message this member.</p>
       <form class="send" id="send"><label for="m-body" class="sr-only">Message</label><textarea id="m-body" rows="2" maxlength="2000" placeholder="Write a message"></textarea><button class="btn btn-primary" type="submit">Send</button></form>
     </div>
   </div>
@@ -707,7 +1052,10 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   const PAGE = 15;
   const CITIES = { cairo: "Cairo", luxor: "Luxor", aswan: "Aswan", hurghada: "Hurghada", sharm: "Sharm El Sheikh", alexandria: "Alexandria", other: "Elsewhere in Egypt" };
   const KINDS = { story: "Story", review: "Review", tip: "Tip", question: "Question", buddy: "Travel buddy", activity: "Activity", spot: "Local spot", listing: "For sale" };
-  const LCAT = { "tour guide": "Tour guide", transport: "Driver or transport", photography: "Photography", accommodation: "Room or stay", food: "Food and cooking", crafts: "Crafts and souvenirs", lessons: "Lessons and classes", other: "Service" };
+  const LCAT = { "tour guide": "Tour guide", transport: "Driver or transport", photography: "Photography", accommodation: "Room or stay", food: "Food and cooking", crafts: "Crafts and souvenirs", lessons: "Lessons and classes", gear: "Travel gear", rideshare: "Shared ride", skills: "Skills and freelance", other: "Service" };
+  const HOSTING = { yes: "Accepting guests", maybe: "Maybe hosting", meetup: "Happy to meet up", no: "Not hosting" };
+  const SPACE = { "private room": "Private room", "shared room": "Shared room", sofa: "Sofa", floor: "Floor or mattress" };
+  const INTERESTS = ["Hiking", "Diving", "Snorkeling", "Food", "History", "Photography", "Museums", "Desert camping", "Beaches", "Cafés", "Music", "Art", "Languages", "Yoga", "Cycling", "Volunteering", "Remote work", "Markets", "Architecture", "Sunsets"];
   const SCAT = { food: "Food", cafe: "Café", sight: "Sight", viewpoint: "Viewpoint", beach: "Beach", shopping: "Shopping", "hidden gem": "Hidden gem" };
   let myJoins = new Set();
   const PH = {
@@ -727,10 +1075,15 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   let tt; const toast = (msg, ms) => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, ms || 3200); };
   const initials = n => (n || "T").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const hue = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
-  const avatar = (p, sm) => { const a = el("span", "avatar" + (sm ? " sm" : ""), initials(p && p.display_name)); a.style.background = `hsl(${hue(p && p.id)} 62% 42%)`; a.setAttribute("aria-hidden", "true"); return a; };
+  const avatar = (p, sm) => {
+    const a = el("span", "avatar" + (sm === true ? " sm" : sm ? " " + sm : ""), initials(p && p.display_name)); a.style.background = `hsl(${hue(p && p.id)} 62% 42%)`; a.setAttribute("aria-hidden", "true");
+    if (p && p.avatar_url) { a.textContent = ""; const i = el("img"); i.src = p.avatar_url; i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.addEventListener("error", () => { i.remove(); a.textContent = initials(p.display_name); }); a.append(i); }
+    return a;
+  };
+  const vbadge = () => { const b = el("span", "vbadge", "Verified"); b.title = "ID checked by Traveliaz on a video call"; return b; };
   const ago = iso => { const s = (Date.now() - new Date(iso)) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago"; if (s < 86400) return Math.floor(s / 3600) + " h ago"; if (s < 86400 * 30) return Math.floor(s / 86400) + " d ago"; return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); };
   const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
-  const friendly = err => { const m = String((err && (err.message || err.hint)) || err || ""); if (/prohibited_listing/.test(m)) return "That isn't allowed on Traveliaz: no alcohol, drugs, sexual services, weapons, fake documents, antiquities or gambling."; if (/activity_fields/.test(m)) return "Add a date, a time and a meeting point."; if (/bad_date/.test(m)) return "Pick a time in the future, within the next 6 months."; if (/activity_full/.test(m)) return "This activity is full."; if (/activity_past/.test(m)) return "This activity has already started."; if (/map_url/.test(m)) return "Use a Google Maps share link, or leave the map link empty."; if (/rate_limited/.test(m)) return "You've posted a lot in the last hour. Please try again a little later."; if (/JWT|auth|not authenticated/i.test(m)) return "Please sign in again."; if (/check constraint/i.test(m)) return "Something is too short or too long. Check the title and text."; return "That didn't work. Check your connection and try again."; };
+  const friendly = err => { const m = String((err && (err.message || err.hint)) || err || ""); if (/prohibited_listing/.test(m)) return "That isn't allowed on Traveliaz: no alcohol, drugs, sexual services, weapons, fake documents, antiquities or gambling."; if (/activity_fields/.test(m)) return "Add a date, a time and a meeting point."; if (/bad_date/.test(m)) return "Pick a time in the future, within the next 6 months."; if (/activity_full/.test(m)) return "This activity is full."; if (/activity_past/.test(m)) return "This activity has already started."; if (/map_url/.test(m)) return "Use a Google Maps share link, or leave the map link empty."; if (/rate_limited/.test(m)) return "You've posted a lot in the last hour. Please try again a little later."; if (/JWT|auth|not authenticated/i.test(m)) return "Please sign in again."; if (/\bblocked\b/.test(m)) return "You can't contact this member."; if (/not_hosting/.test(m)) return "This member isn't hosting right now."; if (/too_many/.test(m)) return "That's more people than this host takes."; if (/women_only/.test(m)) return (err && err.hint) || "This is for women only."; if (/verified_only/.test(m)) return "This host only accepts verified members. Get verified first."; if (/already_requested/.test(m)) return "You already have a request waiting with this host."; if (/already_pending/.test(m)) return "Your verification request is already with our team."; if (/wait_30_days/.test(m)) return "You can ask again 30 days after your last request."; if (/no_stay/.test(m)) return "You can write a stay reference from your arrival day until 30 days after the stay."; if (/no_contact_details/.test(m)) return "Leave phone numbers and links out. Members will message you here."; if (/no_contact/.test(m)) return "You can write a reference once you have both messaged each other or joined the same activity."; if (/duplicate key|unique/i.test(m)) return "You already did that."; if (/join_group_first/.test(m)) return "Join the group first to post in it."; if (/need_verified_gender/.test(m)) return "Get verified and set your gender under Privacy and safety to use this filter."; if (/bad_time/.test(m)) return "Choose between 30 minutes and 12 hours."; if (/already_answered/.test(m)) return "This request was already answered."; if (/cannot_cancel/.test(m)) return "This stay can't be cancelled anymore."; if (/Payload too large|exceeded the maximum|too large/i.test(m)) return "That photo is too big. Try another one."; if (/check constraint/i.test(m)) return "Something is too short or too long. Check the text."; return "That didn't work. Check your connection and try again."; };
   const openDlg = d => { if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute("open", ""); };
   const closeDlg = d => { if (d.close) d.close(); else d.removeAttribute("open"); };
   document.querySelectorAll("dialog").forEach(d => {
@@ -747,26 +1100,61 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   }
   const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, detectSessionInUrl: true, flowType: "pkce" } });
 
-  let me = null, myProfile = null, filterKind = "", filterCity = "", offset = 0, pendingCompose = null;
+  let me = null, myProfile = null, mySettings = {}, filterKind = "", filterCity = "", filterClub = "", offset = 0, pendingCompose = null;
   const profileCache = new Map();
+  let blocked = new Set(), myClubs = new Set(), clubs = [];
+  const PF_ANON = "id,display_name,country,bio,is_admin,created_at,avatar_url,home_city,languages,interests,visited,hosting,host_max,host_space,host_women_only,host_verified_only,verified,verified_at";
+  const PF = () => me ? PF_ANON + ",host_notes,last_seen" : PF_ANON;
+  const AUTH = "author:profiles!posts_author_fkey(id,display_name,country,avatar_url,verified)";
+  const POSTF = "id,kind,city,title,body,rating,place,solo_female_ok,status,category,price_usd,map_url,starts_at,meet_place,capacity,join_count,travel_from,travel_to,reply_count,created_at,available,club_id," + AUTH;
 
   // ---------- Auth ----------
+  fetch(SB_URL + "/auth/v1/settings", { headers: { apikey: SB_KEY } }).then(r => r.json()).then(j => { if (j && j.external && j.external.google) { $("#g-in").hidden = false; const o = document.getElementById("g-or"); if (o) o.hidden = false; } }).catch(() => {});
   const nextPath = (new URLSearchParams(location.search).get("next") || "").trim();
   const redirectTo = location.origin + (/^\/[a-z0-9\-\/]*$/.test(nextPath) ? nextPath : "/community/");
   $("#g-in").addEventListener("click", async () => {
     track("community_sign_in", { method: "google" });
     const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
-    if (error) showAuth("Google sign-in isn't available right now. Use the email link instead.");
+    if (error) showAuth("Google sign-in isn't available right now. Create an account with your email instead.");
   });
+  let authMode = "up";
+  const setAuthMode = m => {
+    authMode = m; document.querySelectorAll(".auth-mode [data-am]").forEach(b => b.setAttribute("aria-selected", b.dataset.am === m));
+    $("#e-go").textContent = m === "up" ? "Create my account" : "Sign in";
+    $("#e-pass").autocomplete = m === "up" ? "new-password" : "current-password";
+    $("#e-pass").placeholder = m === "up" ? "Password (at least 8 characters)" : "Password";
+    $("#auth-help").hidden = m === "up"; $("#auth-status").hidden = true;
+  };
+  document.querySelector(".auth-mode").addEventListener("click", ev => { const b = ev.target.closest("[data-am]"); if (b) setAuthMode(b.dataset.am); });
+  setAuthMode("up");
   $("#email-in").addEventListener("submit", async ev => {
     ev.preventDefault();
-    const em = $("#e-addr").value.trim();
+    const em = $("#e-addr").value.trim(), pw = $("#e-pass").value;
     if (!/^\S+@\S+\.\S+$/.test(em)) { showAuth("Enter a valid email address."); $("#e-addr").focus(); return; }
-    const b = ev.submitter || $("#email-in button"); b.disabled = true;
-    const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo } });
-    b.disabled = false;
-    track("community_sign_in", { method: "email" });
-    showAuth(error ? "We couldn't send the link just now. Try Google, or try again in a few minutes." : `Check ${em} for your sign-in link. It can take a minute to arrive.`);
+    if (pw.length < 8) { showAuth(authMode === "up" ? "Choose a password of at least 8 characters." : "Enter your password."); $("#e-pass").focus(); return; }
+    const b = $("#e-go"); b.disabled = true; b.textContent = authMode === "up" ? "Creating your account…" : "Signing in…";
+    let r;
+    if (authMode === "up") r = await sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: redirectTo } });
+    else r = await sb.auth.signInWithPassword({ email: em, password: pw });
+    b.disabled = false; setAuthMode(authMode);
+    const err = r.error, m = err ? String(err.message || "") : "";
+    if (err) {
+      if (/already registered|already exists/i.test(m)) { setAuthMode("in"); return showAuth("You already have an account with this email. Sign in with your password."); }
+      if (/invalid login credentials/i.test(m)) return showAuth("That email and password don't match. If you first joined with Google or an email link, use that, or email info@traveliaz.com to set a password.");
+      if (/password/i.test(m) && /(weak|short|least|characters)/i.test(m)) return showAuth("Choose a stronger password: at least 8 characters, mixing letters and numbers.");
+      if (/rate|too many|security purposes/i.test(m)) return showAuth("Too many tries. Wait a minute and try again.");
+      if (/signups? not allowed|disabled/i.test(m)) return showAuth("New sign-ups are paused right now. Please try again later.");
+      return showAuth("That didn't work. Check your connection and try again.");
+    }
+    track("community_sign_in", { method: authMode === "up" ? "email_signup" : "email_password" });
+    if (authMode === "up" && !(r.data && r.data.session)) return showAuth(`Almost done: check ${em} for a link to confirm your email.`);
+    $("#e-pass").value = "";
+  });
+  $("#e-link").addEventListener("click", async () => {
+    const em = $("#e-addr").value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(em)) { showAuth("Type your email address above first."); $("#e-addr").focus(); return; }
+    const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo, shouldCreateUser: false } });
+    showAuth(error ? "We couldn't send a link to that address. Email info@traveliaz.com and we'll help you in." : `Check ${em} for your sign-in link.`);
   });
   const showAuth = msg => { const s = $("#auth-status"); s.textContent = msg; s.hidden = false; };
   $("#sign-out").addEventListener("click", async () => { await sb.auth.signOut(); toast("Signed out"); });
@@ -779,52 +1167,43 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   });
   async function onUser() {
     $("#acct").hidden = !!me; $("#me").hidden = !me;
-    if (!me) { myProfile = null; unsubscribe(); renderPosts(true); return; }
+    if (!me) { myProfile = null; mySettings = {}; blocked = new Set(); myClubs = new Set(); unsubscribe(); clearInterval(seenTimer); renderPosts(true); refreshTab(); return; }
     myProfile = await getProfile(me.id, true);
     try { const { data: js } = await sb.from("activity_joins").select("post_id").eq("member", me.id); myJoins = new Set((js || []).map(x => x.post_id)); } catch (e) {}
     if (!myProfile) { // profile trigger may lag a moment on first sign-in
       await new Promise(r => setTimeout(r, 800)); myProfile = await getProfile(me.id, true);
     }
-    paintMe();
+    await Promise.all([loadBlocks(), loadMyClubs(), loadSettings()]);
+    const seen = () => sb.rpc("touch_seen").then(() => {}, () => {}); seen(); clearInterval(seenTimer); seenTimer = setInterval(() => { if (me && !document.hidden) seen(); }, 240000);
+    paintMe(); refreshStaysCount();
     if (!myProfile || myProfile.display_name === "Traveler" || !localStorage.getItem("tz_profile_seen_" + me.id)) {
       try { localStorage.setItem("tz_profile_seen_" + me.id, "1"); } catch (e) {}
       openProfile(true);
     }
-    subscribe(); refreshUnread(); renderPosts(true);
+    subscribe(); refreshUnread(); renderPosts(true); refreshTab();
     if (pendingCompose) { const k = pendingCompose; pendingCompose = null; openCompose(k); }
+    routeHash();
   }
+  let seenTimer = null;
   async function getProfile(id, fresh) {
     if (!fresh && profileCache.has(id)) return profileCache.get(id);
-    const { data } = await sb.from("profiles").select("id,display_name,country,bio,is_admin").eq("id", id).maybeSingle();
+    const { data } = await sb.from("profiles").select(PF()).eq("id", id).maybeSingle();
     if (data) profileCache.set(id, data);
     return data;
   }
   function paintMe() {
     const p = myProfile || { id: me.id, display_name: "Traveler" };
     $("#me-av").replaceWith(Object.assign(avatar(p), { id: "me-av" }));
-    $("#me-name").textContent = p.display_name; $("#me-country").textContent = p.country || "Add your home country";
+    $("#me-name").textContent = p.display_name; $("#me-country").textContent = [p.home_city, p.country].filter(Boolean).join(", ") || "Add your home city and country";
+    const st = $("#me-status"); st.replaceChildren();
+    if (p.verified) st.append(vbadge(), document.createTextNode(" Your profile is verified"));
+    else if (mySettings.verify_status === "pending") st.textContent = "Verification requested. We'll email you to set up a short video call.";
+    else st.textContent = "Tip: add a photo and get verified so hosts and travelers trust you.";
+    const gv = $("#get-verified"); gv.hidden = !!p.verified || mySettings.verify_status === "pending";
+    if (p.hosting && p.hosting !== "no") st.append(el("span", "host-pill h-" + p.hosting, HOSTING[p.hosting]));
   }
+  document.addEventListener("click", ev => { if (ev.target.closest("[data-signin]")) needSignIn(); });
   const needSignIn = (why) => { toast(why || "Sign in to join the conversation."); const a = $("#acct"); a.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("#g-in").focus(), 400); };
-
-  // ---------- Profile ----------
-  function openProfile(first) {
-    const p = myProfile || {};
-    $("#f-name").value = p.display_name && p.display_name !== "Traveler" ? p.display_name : "";
-    $("#f-country").value = p.country || ""; $("#f-bio").value = p.bio || "";
-    $("#profile-title").textContent = first ? "Welcome! Set up your traveler profile" : "Your traveler profile";
-    $("#f-status").hidden = true; openDlg($("#profile-dlg")); setTimeout(() => $("#f-name").focus(), 50);
-  }
-  $("#edit-profile").addEventListener("click", () => openProfile(false));
-  $("#profile").addEventListener("submit", async ev => {
-    ev.preventDefault();
-    const name = $("#f-name").value.trim(), st = $("#f-status");
-    if (name.length < 2) { st.textContent = "Add a display name of at least 2 characters."; st.hidden = false; $("#f-name").focus(); return; }
-    const row = { display_name: name, country: $("#f-country").value.trim() || null, bio: $("#f-bio").value.trim() || null };
-    const { error } = await sb.from("profiles").update(row).eq("id", me.id);
-    if (error) { st.textContent = friendly(error); st.hidden = false; return; }
-    myProfile = Object.assign({}, myProfile, row, { id: me.id }); profileCache.set(me.id, myProfile);
-    paintMe(); closeDlg($("#profile-dlg")); toast("Profile saved"); renderPosts(true);
-  });
 
   // ---------- Feed ----------
   $("#kind-chips").addEventListener("click", ev => {
@@ -839,12 +1218,13 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   async function renderPosts(reset) {
     const box = $("#posts");
     if (reset) { offset = 0; box.replaceChildren(el("p", "empty", "Loading posts…")); }
-    let q = sb.from("posts").select("id,kind,city,title,body,rating,place,solo_female_ok,status,category,price_usd,map_url,starts_at,meet_place,capacity,join_count,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)");
+    let q = sb.from("posts").select(POSTF);
     if (filterKind) q = q.eq("kind", filterKind);
     if (filterKind === "activity") q = q.gte("starts_at", new Date().toISOString()).order("starts_at", { ascending: true });
     else q = q.order("created_at", { ascending: false });
     q = q.range(offset, offset + PAGE - 1);
     if (filterCity) q = q.eq("city", filterCity);
+    if (filterClub) q = q.eq("club_id", filterClub);
     const { data, error } = await q;
     if (reset) box.replaceChildren();
     if (error) { box.replaceChildren(el("p", "empty", "Posts couldn't load. Check your connection and refresh the page.")); $("#more").hidden = true; return; }
@@ -852,20 +1232,24 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
       const e = el("div", "empty"); e.append(el("p", null, filterKind || filterCity ? "No posts here yet." : "No posts yet. Be the first traveler to share."));
       const b = el("button", "btn btn-primary", "Write the first post"); b.type = "button"; b.style.marginTop = "12px"; b.dataset.compose = filterKind || "story"; e.append(b); box.append(e);
     }
-    data.forEach(p => { if (p.author) profileCache.set(p.author.id, Object.assign(profileCache.get(p.author.id) || {}, p.author)); box.append(postCard(p)); });
+    data.forEach(p => { if (p.author && blocked.has(p.author.id)) return; if (p.author) profileCache.set(p.author.id, Object.assign(profileCache.get(p.author.id) || {}, p.author)); box.append(postCard(p)); });
     offset += data.length; $("#more").hidden = data.length < PAGE;
   }
 
   function postCard(p) {
     const a = el("article", "post"); a.dataset.id = p.id;
-    const head = el("div", "post-head"); head.append(avatar(p.author));
-    const who = el("div", "who"); who.append(el("strong", null, p.author ? p.author.display_name : "Traveler"));
+    const head = el("div", "post-head");
+    const avb = el("button", "av-btn"); avb.type = "button"; avb.setAttribute("aria-label", "View " + (p.author ? p.author.display_name : "traveler") + "'s profile"); avb.append(avatar(p.author));
+    if (p.author) avb.addEventListener("click", () => openMember(p.author.id)); head.append(avb);
+    const who = el("div", "who"); const nm = el("button", "name-btn", p.author ? p.author.display_name : "Traveler"); nm.type = "button"; if (p.author) nm.addEventListener("click", () => openMember(p.author.id));
+    const sw = el("strong"); sw.append(nm); if (p.author && p.author.verified) sw.append(vbadge()); who.append(sw);
     who.append(el("span", "sub", [p.author && p.author.country, CITIES[p.city], ago(p.created_at)].filter(Boolean).join(" · ")));
     head.append(who, el("span", "tag k-" + p.kind, KINDS[p.kind]));
     a.append(head, el("h3", null, p.title));
+    if (p.club_id) { const c = clubs.find(x => x.id === p.club_id); if (c) { const g = el("button", "in-group", "in " + c.name); g.type = "button"; g.addEventListener("click", () => { setClubFilter(c.id); }); a.append(g); } }
     if (p.kind === "review" && p.rating) { const s = el("div", "facts-line"); const st = el("span", "stars", "★".repeat(p.rating) + "☆".repeat(5 - p.rating)); st.setAttribute("aria-label", `Rated ${p.rating} out of 5`); s.append(st); if (p.place) s.append(el("span", null, p.place)); if (p.solo_female_ok) s.append(el("span", "solo-f", "Recommended by a solo woman traveler")); a.append(s); }
     if (p.status === "review") a.append(el("div", "held", "Waiting for a quick check by our team. Only you can see this for now."));
-    if (p.kind === "listing") { const f = el("div", "facts-line"); f.append(el("span", "pill-sm", LCAT[p.category] || "Service")); if (p.price_usd != null) f.append(el("strong", null, Number(p.price_usd) ? "$" + Number(p.price_usd).toLocaleString("en-US") : "Free")); a.append(f); }
+    if (p.kind === "listing") { const f = el("div", "facts-line"); f.append(el("span", "pill-sm", LCAT[p.category] || "Service")); if (p.price_usd != null) f.append(el("strong", null, Number(p.price_usd) ? "$" + Number(p.price_usd).toLocaleString("en-US") : "Free")); if (p.available === false) f.append(el("span", "sold", "No longer available")); a.append(f); }
     if (p.kind === "spot") { const f = el("div", "facts-line"); f.append(el("span", "pill-sm", SCAT[p.category] || "Spot")); if (p.map_url) { const m = el("a", "map-link", "Open in Maps"); m.href = p.map_url; m.target = "_blank"; m.rel = "nofollow noopener ugc"; f.append(m); } a.append(f); }
     if (p.kind === "activity" && p.starts_at) {
       const f = el("div", "act-box");
@@ -895,6 +1279,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     }
     const rb = btn(p.reply_count ? `Replies (${p.reply_count})` : "Reply", () => toggleReplies(a, p, rb));
     if (!me || (p.author && p.author.id !== me.id)) btn(p.kind === "listing" ? "Message seller" : p.kind === "activity" ? "Message host" : "Message", () => me ? openThread(p.author.id) : needSignIn("Sign in to message travelers."));
+    if (p.kind === "listing" && me && p.author && p.author.id === me.id) btn(p.available === false ? "Mark as available" : "Mark as sold", async () => { const { error } = await sb.from("posts").update({ available: p.available === false }).eq("id", p.id); if (error) return toast(friendly(error)); toast(p.available === false ? "Listing is available again" : "Marked as sold"); renderPosts(true); });
     btn("Share", () => sharePost(p));
     if (me && p.author && p.author.id === me.id || (myProfile && myProfile.is_admin)) btn("Delete", () => deletePost(p, a), "danger");
     else btn("Report", () => me ? report({ post_id: p.id }) : needSignIn("Sign in to report a post."), "danger");
@@ -930,7 +1315,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if (error) { list.append(el("p", "sub", "Replies couldn't load.")); return; }
     if (!data.length) list.append(el("p", "sub", "No replies yet."));
     data.forEach(r => {
-      const d = el("div", "reply"); const w = el("div", "who"); const b = el("b", null, r.author ? r.author.display_name : "Traveler");
+      if (r.author && blocked.has(r.author.id)) return;
+      const d = el("div", "reply"); const w = el("div", "who"); const b = el("button", "name-btn", r.author ? r.author.display_name : "Traveler"); b.type = "button"; if (r.author) b.addEventListener("click", () => openMember(r.author.id));
       w.append(b, document.createTextNode(" · " + [r.author && r.author.country, ago(r.created_at)].filter(Boolean).join(" · ")));
       d.append(w, el("p", null, r.body));
       const mine = me && r.author && r.author.id === me.id;
@@ -974,6 +1360,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if (!me) { pendingCompose = k; return needSignIn("Sign in first, then you can post."); }
     setKind(KINDS[k] ? k : "story"); setRating(0); $("#p-status").hidden = true;
     if (filterCity) $("#p-city").value = filterCity;
+    fillClubSelect($("#p-club"), true); $("#p-club").value = filterClub && myClubs.has(Number(filterClub)) ? String(filterClub) : "";
     openDlg($("#compose-dlg")); setTimeout(() => $("#p-title").focus(), 50);
   }
   document.addEventListener("click", ev => { const b = ev.target.closest("[data-compose]"); if (b) openCompose(b.dataset.compose); });
@@ -985,6 +1372,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     if (body.length < 10) { say("Write a little more (at least 10 characters)."); return $("#p-body").focus(); }
     if (curKind === "review" && !curRating) return say("Choose a rating from 1 to 5 stars.");
     const row = { kind: curKind, city: $("#p-city").value, title, body };
+    if ($("#p-club").value) row.club_id = Number($("#p-club").value);
     if (curKind === "review") { row.rating = curRating; const pl = $("#p-place").value.trim(); if (pl) row.place = pl.slice(0, 80); row.solo_female_ok = $("#p-solo-f").checked; }
     if (curKind === "buddy") { row.travel_from = $("#p-from").value || null; row.travel_to = $("#p-to").value || null; if (row.travel_from && row.travel_to && row.travel_to < row.travel_from) return say("The end date is before the start date."); }
     if (curKind === "listing") { row.category = $("#p-lcat").value; const pr = $("#p-price").value; if (pr !== "") row.price_usd = Math.max(0, Number(pr)); }
@@ -1003,7 +1391,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     track("community_post", { kind: curKind, city: row.city });
     $("#p-title").value = ""; $("#p-body").value = ""; $("#p-from").value = ""; $("#p-to").value = ""; $("#p-place").value = ""; $("#p-solo-f").checked = false; $("#p-price").value = ""; $("#p-map").value = ""; $("#p-meet").value = ""; $("#p-adate").value = "";
     closeDlg($("#compose-dlg")); toast(saved && saved.status === "review" ? "Thanks! Your listing goes live after a quick check by our team." : "Posted. Thanks for sharing!");
-    filterKind = ""; filterCity = ""; $("#city-filter").value = ""; document.querySelectorAll("#kind-chips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.kind === ""));
+    filterKind = ""; filterCity = ""; $("#city-filter").value = ""; if (!row.club_id) { filterClub = ""; $("#club-filter").value = ""; } document.querySelectorAll("#kind-chips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.kind === ""));
     renderPosts(true); $("#feed").scrollIntoView({ behavior: "smooth" });
   });
 
@@ -1025,7 +1413,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     const { count } = await sb.from("messages").select("id", { count: "exact", head: true }).eq("recipient", me.id).is("read_at", null);
     const u = $("#unread"); u.hidden = !count; u.textContent = count > 99 ? "99+" : count || "";
   }
-  $("#open-msgs").addEventListener("click", () => { openDlg($("#msg-dlg")); showList(); loadConvos(); });
+  const openMsgs = () => { if (!me) return needSignIn("Sign in to see your messages."); openDlg($("#msg-dlg")); showList(); loadConvos(); };
+  $("#open-msgs").addEventListener("click", openMsgs);
   $("#back").addEventListener("click", showList);
   function showList() { $(".msgs").classList.remove("in-thread"); $("#thread").hidden = window.matchMedia("(max-width:640px)").matches; openWith = null; }
   async function loadConvos() {
@@ -1053,7 +1442,8 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
     openWith = otherId; openDlg($("#msg-dlg"));
     $(".msgs").classList.add("in-thread"); $("#thread").hidden = false;
     const p = await getProfile(otherId);
-    $("#th-name").textContent = p ? p.display_name + (p.country ? " · " + p.country : "") : "Traveler";
+    $("#th-name").textContent = p ? p.display_name + (p.country ? " · " + p.country : "") : "Traveler"; $("#th-name").onclick = () => openMember(otherId);
+    const isB = blocked.has(otherId); $("#th-blocked").hidden = !isB; $("#send").hidden = isB;
     const bx = $("#bubbles"); bx.replaceChildren(el("p", "sub", "Loading…"));
     const { data, error } = await sb.from("messages").select("id,sender,recipient,body,created_at")
       .or(`and(sender.eq.${me.id},recipient.eq.${otherId}),and(sender.eq.${otherId},recipient.eq.${me.id})`).order("created_at", { ascending: true }).limit(300);
@@ -1085,12 +1475,468 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
   // Deep link to a post (#post-123): show it on top
   async function showLinkedPost() {
     const m = location.hash.match(/^#post-(\d+)$/); if (!m) return;
-    const { data } = await sb.from("posts").select("id,kind,city,title,body,rating,place,solo_female_ok,status,category,price_usd,map_url,starts_at,meet_place,capacity,join_count,travel_from,travel_to,reply_count,created_at,author:profiles(id,display_name,country)").eq("id", m[1]).maybeSingle();
+    const { data } = await sb.from("posts").select(POSTF).eq("id", m[1]).maybeSingle();
     if (!data) return;
     const c = postCard(data); c.style.borderColor = "var(--pink)"; $("#posts").prepend(c); c.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  renderPosts(true).then(showLinkedPost);
+  // ---------- Shared state for trust and social features ----------
+  async function loadBlocks() { if (!me) return; const { data } = await sb.from("blocks").select("blocked").eq("blocker", me.id); blocked = new Set((data || []).map(x => x.blocked)); }
+  async function loadMyClubs() { if (!me) return; const { data } = await sb.from("club_members").select("club_id").eq("member", me.id); myClubs = new Set((data || []).map(x => x.club_id)); }
+  async function loadSettings() { if (!me) return; const { data } = await sb.rpc("my_settings"); mySettings = (data && data[0]) || {}; }
+  async function loadClubs() {
+    const { data } = await sb.from("clubs").select("id,slug,name,about,women_only,member_count,created_by").order("member_count", { ascending: false }).order("id");
+    clubs = data || []; fillClubSelect($("#club-filter"), false); return clubs;
+  }
+  function fillClubSelect(sel, onlyMine) {
+    const keep = sel.value; sel.querySelectorAll("option:not(:first-child)").forEach(o => o.remove());
+    clubs.filter(c => !onlyMine || myClubs.has(c.id)).forEach(c => { const o = el("option", null, c.name); o.value = c.id; sel.append(o); });
+    sel.value = [...sel.options].some(o => o.value === keep) ? keep : "";
+  }
+  function setClubFilter(id) { filterClub = id ? String(id) : ""; $("#club-filter").value = filterClub; showTab("feed"); renderPosts(true); $("#feed").scrollIntoView({ behavior: "smooth" }); }
+  $("#club-filter").addEventListener("change", e => { filterClub = e.target.value; renderPosts(true); });
+  const fmtDay = d => new Date(d + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const since = iso => new Date(iso).toLocaleDateString(undefined, { month: "long", year: "numeric" });
+  const today = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const addDays = (d, n) => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const list = s => [...new Set(String(s || "").split(",").map(x => x.trim().replace(/\s+/g, " ")).filter(Boolean))];
+  const chipList = (arr, cls) => { const w = el("div", "mini-chips"); (arr || []).forEach(x => w.append(el("span", cls || "mchip", x))); return w; };
+
+  // ---------- Tabs ----------
+  const TABS = ["feed", "members", "hangouts", "groups"];
+  let curTab = "feed";
+  function showTab(t, push) {
+    if (!TABS.includes(t)) t = "feed"; curTab = t;
+    TABS.forEach(x => { $("#panel-" + x).hidden = x !== t; });
+    document.querySelectorAll("#ctabs a").forEach(a => { if (a.dataset.tabGo === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (push) history.replaceState(null, "", t === "feed" ? location.pathname + location.search : "#" + t);
+    refreshTab();
+  }
+  function refreshTab() { if (curTab === "members") searchMembers(true); else if (curTab === "hangouts") loadHangouts(); else if (curTab === "groups") renderClubs(); }
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest("[data-tab-go]"); if (!a) return;
+    ev.preventDefault(); showTab(a.dataset.tabGo, true);
+    if (!a.closest("#ctabs")) $("#ctabs").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  function routeHash() {
+    const h = location.hash.slice(1);
+    let m;
+    if (TABS.includes(h)) { showTab(h); if (h !== "feed") setTimeout(() => $("#ctabs").scrollIntoView({ block: "start" }), 60); }
+    else if ((m = h.match(/^member-([0-9a-f-]{36})$/))) openMember(m[1]);
+    else if (h === "stays") { if (me) openStays(); }
+    else if (h === "messages") { if (me) openMsgs(); }
+    else if (h === "verify") { if (me) openVerify(); }
+  }
+  window.addEventListener("hashchange", routeHash);
+
+  // ---------- Member profile ----------
+  const KINDREF = { host: "Stayed with them", guest: "Hosted them", met: "Met up", seller: "Bought from them", buyer: "Sold to them" };
+  const KINDREF_SUB = { host: "as a host", guest: "as a guest", met: "from a meetup", seller: "as a seller", buyer: "as a buyer" };
+  async function openMember(id) {
+    if (!id) return;
+    const box = $("#mprof"); box.replaceChildren(el("p", "sub", "Loading…")); openDlg($("#member-dlg"));
+    history.replaceState(null, "", "#member-" + id);
+    const [{ data: p }, { data: counts }, { data: refs }] = await Promise.all([
+      sb.from("profiles").select(PF()).eq("id", id).maybeSingle(),
+      sb.rpc("ref_counts", { p_member: id }),
+      sb.from("refs").select("id,kind,tone,body,response,created_at,author:profiles!refs_author_fkey(id,display_name,country,avatar_url,verified)").eq("subject", id).order("created_at", { ascending: false }).limit(100)
+    ]);
+    box.replaceChildren();
+    if (!p) { box.append(el("p", "empty", "This profile isn't available.")); return; }
+    profileCache.set(p.id, p);
+    const c = (counts && counts[0]) || { total: 0, positive: 0, negative: 0, as_host: 0, as_guest: 0 };
+    const mine = me && me.id === p.id, isB = blocked.has(p.id);
+    const top = el("div", "mp-top"); top.append(avatar(p, "xl"));
+    const t = el("div", "mp-id"); const h = el("h3", null, p.display_name); h.id = "mp-name"; if (p.verified) h.append(vbadge()); t.append(h);
+    t.append(el("p", "sub", [[p.home_city, p.country].filter(Boolean).join(", "), "Member since " + since(p.created_at)].filter(Boolean).join(" · ")));
+    const facts = el("div", "mp-facts");
+    facts.append(el("span", "host-pill h-" + (p.hosting || "no"), HOSTING[p.hosting || "no"]));
+    facts.append(el("span", "rc", `${c.total} reference${c.total === 1 ? "" : "s"}` + (c.total ? ` · ${c.positive} positive` : "")));
+    if (p.last_seen) facts.append(el("span", "sub", "Active " + ago(p.last_seen)));
+    t.append(facts); top.append(t); box.append(top);
+
+    const acts = el("div", "mp-actions");
+    const b = (label, fn, cls) => { const x = el("button", "btn " + (cls || "btn-ghost"), label); x.type = "button"; x.addEventListener("click", fn); acts.append(x); return x; };
+    if (mine) { b("Edit profile and hosting", () => { closeDlg($("#member-dlg")); openProfile(false); }, "btn-primary"); }
+    else if (!isB) {
+      if (p.hosting === "yes" || p.hosting === "maybe") b("Request to stay", () => me ? openStayRequest(p) : needSignIn("Sign in to ask to stay."), "btn-primary");
+      b("Message", () => { if (!me) return needSignIn("Sign in to message travelers."); closeDlg($("#member-dlg")); openThread(p.id); }, p.hosting === "yes" || p.hosting === "maybe" ? "btn-ghost" : "btn-primary");
+      b("Write a reference", () => me ? openRef(p) : needSignIn("Sign in to write a reference."));
+    }
+    box.append(acts);
+
+    if (p.bio) { box.append(el("h4", null, "About")); box.append(el("p", "mp-bio", p.bio)); }
+    const grid = el("div", "mp-grid");
+    const sec = (title, node) => { const d = el("div"); d.append(el("h4", null, title), node); grid.append(d); };
+    if (p.languages && p.languages.length) sec("Speaks", chipList(p.languages));
+    if (p.interests && p.interests.length) sec("Interests", chipList(p.interests));
+    if (p.visited && p.visited.length) sec(`Visited ${p.visited.length} ${p.visited.length === 1 ? "country" : "countries"}`, chipList(p.visited, "mchip lt"));
+    if (grid.children.length) box.append(grid);
+
+    if (p.hosting === "yes" || p.hosting === "maybe") {
+      const hb = el("div", "mp-host"); hb.append(el("h4", null, "Hosting"));
+      const l = el("ul", "rules");
+      if (p.host_space) l.append(el("li", null, "Guests sleep on: " + (SPACE[p.host_space] || p.host_space).toLowerCase()));
+      if (p.host_max) l.append(el("li", null, `Up to ${p.host_max} guest${p.host_max > 1 ? "s" : ""} at a time`));
+      if (p.host_women_only) l.append(el("li", null, "Hosts verified women only"));
+      if (p.host_verified_only) l.append(el("li", null, "Accepts verified members only"));
+      hb.append(l);
+      if (p.host_notes) hb.append(el("p", "mp-bio", p.host_notes)); else if (!me) hb.append(el("p", "sub", "Sign in to read about this host's place and house rules."));
+      box.append(hb);
+    }
+
+    const rh = el("h4", null, "References"); box.append(rh);
+    if (c.total) box.append(el("p", "sub", [c.as_host ? `${c.as_host} as a host` : "", c.as_guest ? `${c.as_guest} as a guest` : "", c.negative ? `${c.negative} negative` : ""].filter(Boolean).join(" · ") || ""));
+    const rl = el("div", "refs");
+    const shown = (refs || []).filter(r => !(r.author && blocked.has(r.author.id)));
+    if (!shown.length) rl.append(el("p", "sub", mine ? "No references yet. After a stay or meetup, ask the other person to write one." : "No references yet."));
+    shown.forEach(r => rl.append(refCard(r, p, mine)));
+    box.append(rl);
+
+    if (!mine) {
+      const foot = el("div", "mp-foot");
+      const bl = el("button", "link danger", isB ? "Unblock" : "Block"); bl.type = "button";
+      bl.addEventListener("click", async () => {
+        if (!me) return needSignIn("Sign in to block members.");
+        if (isB) { const { error } = await sb.from("blocks").delete().eq("blocker", me.id).eq("blocked", p.id); if (error) return toast(friendly(error)); blocked.delete(p.id); toast("Unblocked"); }
+        else {
+          if (!confirm(`Block ${p.display_name}? You won't see each other's posts, hangouts or messages, and they can't send you stay requests.`)) return;
+          const { error } = await sb.from("blocks").insert({ blocked: p.id }); if (error) return toast(friendly(error)); blocked.add(p.id); toast("Blocked. They won't be told.");
+        }
+        openMember(p.id); renderPosts(true);
+      });
+      const rp = el("button", "link danger", "Report"); rp.type = "button"; rp.addEventListener("click", () => me ? report({ member_id: p.id }) : needSignIn("Sign in to report a member."));
+      const sh = el("button", "link", "Share profile"); sh.type = "button"; sh.addEventListener("click", async () => { const url = location.origin + "/community/#member-" + p.id; try { if (navigator.share) await navigator.share({ title: p.display_name + " on Traveliaz", url }); else { await navigator.clipboard.writeText(url); toast("Link copied"); } } catch (e) {} });
+      foot.append(sh, bl, rp); box.append(foot);
+    }
+  }
+  $("#member-dlg").addEventListener("close", () => { if (/^#member-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search + (curTab !== "feed" ? "#" + curTab : "")); });
+  function refCard(r, subject, mine) {
+    const d = el("article", "ref t-" + r.tone);
+    const h = el("div", "post-head");
+    const ab = el("button", "av-btn"); ab.type = "button"; ab.append(avatar(r.author, true)); ab.addEventListener("click", () => r.author && openMember(r.author.id));
+    const w = el("div", "who"); const n = el("button", "name-btn", r.author ? r.author.display_name : "Traveler"); n.type = "button"; n.addEventListener("click", () => r.author && openMember(r.author.id));
+    const s = el("strong"); s.append(n); if (r.author && r.author.verified) s.append(vbadge()); w.append(s, el("span", "sub", [KINDREF_SUB[r.kind] ? "Reference " + KINDREF_SUB[r.kind] : "", ago(r.created_at)].filter(Boolean).join(" · ")));
+    h.append(ab, w, el("span", "tone-tag t-" + r.tone, r.tone[0].toUpperCase() + r.tone.slice(1))); d.append(h, el("p", null, r.body));
+    if (r.response) { const rr = el("div", "ref-resp"); rr.append(el("b", null, subject.display_name + " replied"), el("p", null, r.response)); d.append(rr); }
+    else if (mine) {
+      const rb = el("button", "link", "Reply to this reference"); rb.type = "button";
+      rb.addEventListener("click", async () => { const t = prompt("Your public reply (up to 800 characters)"); if (!t || t.trim().length < 2) return; const { error } = await sb.rpc("respond_ref", { p_id: r.id, p_text: t.trim() }); if (error) return toast(friendly(error)); toast("Reply added"); openMember(subject.id); });
+      d.append(rb);
+    }
+    if (me && ((r.author && r.author.id === me.id) || (myProfile && myProfile.is_admin))) { const x = el("button", "link danger", "Delete"); x.type = "button"; x.addEventListener("click", async () => { if (!confirmDelete("this reference")) return; const { error } = await sb.from("refs").delete().eq("id", r.id); if (error) return toast(friendly(error)); d.remove(); }); d.append(x); }
+    return d;
+  }
+  $("#view-me").addEventListener("click", () => me && openMember(me.id));
+
+  // ---------- Profile editor ----------
+  let pendingAvatar = undefined;
+  const ptab = t => { document.querySelectorAll("#ptabs [data-pt]").forEach(b => b.setAttribute("aria-selected", b.dataset.pt === t)); ["about", "host", "safety"].forEach(x => $("#pt-" + x).hidden = x !== t); };
+  $("#ptabs").addEventListener("click", ev => { const b = ev.target.closest("[data-pt]"); if (b) ptab(b.dataset.pt); });
+  INTERESTS.forEach(i => { const b = el("button", "tchip", i); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; if (on && $("#f-ints").querySelectorAll('[aria-pressed="true"]').length >= 12) return toast("Pick up to 12 interests."); b.setAttribute("aria-pressed", on); }); $("#f-ints").append(b); });
+  const hostingVal = () => (document.querySelector('#f-hosting input:checked') || {}).value || "no";
+  const syncHost = () => { const v = hostingVal(); $("#host-extra").hidden = !(v === "yes" || v === "maybe"); const w = $("#f-gender").value === "woman"; $("#f-wonly").disabled = !w; if (!w) $("#f-wonly").checked = false; $("#f-wonly-hint").hidden = w; };
+  $("#f-hosting").addEventListener("change", syncHost); $("#f-gender").addEventListener("change", syncHost);
+  function paintAv(p) { $("#f-av").replaceWith(Object.assign(avatar(p, "xl"), { id: "f-av" })); $("#f-photo-rm").hidden = !p.avatar_url; }
+  async function openProfile(first, tab) {
+    if (!me) return needSignIn();
+    const p = myProfile || {}; pendingAvatar = undefined;
+    $("#f-name").value = p.display_name && p.display_name !== "Traveler" ? p.display_name : "";
+    $("#f-country").value = p.country || ""; $("#f-city").value = p.home_city || ""; $("#f-bio").value = p.bio || "";
+    $("#f-langs").value = (p.languages || []).join(", "); $("#f-visited").value = (p.visited || []).join(", ");
+    $("#f-ints").querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed", (p.interests || []).includes(b.textContent)));
+    (document.querySelector(`#f-hosting input[value="${p.hosting || "no"}"]`) || {}).checked = true;
+    $("#f-space").value = p.host_space || "sofa"; $("#f-max").value = String(p.host_max || 1); $("#f-hnotes").value = p.host_notes || "";
+    $("#f-vonly").checked = !!p.host_verified_only; $("#f-wonly").checked = !!p.host_women_only;
+    $("#f-gender").value = mySettings.gender || ""; $("#f-notify").checked = mySettings.email_notify !== false;
+    paintAv(p); syncHost(); ptab(tab || "about"); renderBlocked();
+    $("#profile-title").textContent = first ? "Welcome! Set up your traveler profile" : "Your traveler profile";
+    $("#f-status").hidden = true; openDlg($("#profile-dlg")); setTimeout(() => $("#f-name").focus(), 50);
+  }
+  async function renderBlocked() {
+    const box = $("#f-blocked"); box.replaceChildren();
+    if (!blocked.size) { box.append(el("p", "sub", "Nobody blocked.")); return; }
+    const profs = await Promise.all([...blocked].map(id => getProfile(id)));
+    profs.filter(Boolean).forEach(p => { const r = el("div", "brow"); r.append(avatar(p, true), el("span", null, p.display_name)); const u = el("button", "link", "Unblock"); u.type = "button"; u.addEventListener("click", async () => { const { error } = await sb.from("blocks").delete().eq("blocker", me.id).eq("blocked", p.id); if (error) return toast(friendly(error)); blocked.delete(p.id); renderBlocked(); renderPosts(true); }); r.append(u); box.append(r); });
+  }
+  $("#edit-profile").addEventListener("click", () => openProfile(false));
+  $("#f-photo").addEventListener("change", async ev => {
+    const f = ev.target.files && ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return toast("Use a JPG, PNG or WebP photo.");
+    try {
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); });
+      const S = 480, c = document.createElement("canvas"); c.width = c.height = S; const g = c.getContext("2d");
+      const m = Math.min(img.naturalWidth, img.naturalHeight); g.drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, S, S);
+      pendingAvatar = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
+      const prev = URL.createObjectURL(pendingAvatar); paintAv(Object.assign({}, myProfile, { avatar_url: prev })); $("#f-photo-rm").hidden = false;
+    } catch (e) { toast("That photo couldn't be opened. Try another one."); }
+  });
+  $("#f-photo-rm").addEventListener("click", () => { pendingAvatar = null; paintAv(Object.assign({}, myProfile, { avatar_url: null })); });
+  $("#profile").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const name = $("#f-name").value.trim(), st = $("#f-status"), say = m => { st.textContent = m; st.hidden = false; };
+    if (name.length < 2) { ptab("about"); say("Add a display name of at least 2 characters."); $("#f-name").focus(); return; }
+    const langs = list($("#f-langs").value), visited = list($("#f-visited").value);
+    if (langs.length > 8 || langs.some(x => x.length > 30)) { ptab("about"); return say("List up to 8 languages."); }
+    if (visited.length > 80 || visited.some(x => x.length > 40)) { ptab("about"); return say("List up to 80 countries, separated by commas."); }
+    const hosting = hostingVal(), city = $("#f-city").value.trim();
+    if ((hosting === "yes" || hosting === "maybe") && city.length < 2) { ptab("about"); say("Add your home city so travelers know where you host."); $("#f-city").focus(); return; }
+    const row = { display_name: name, country: $("#f-country").value.trim() || null, home_city: city || null, bio: $("#f-bio").value.trim() || null, languages: langs, visited,
+      interests: [...$("#f-ints").querySelectorAll('[aria-pressed="true"]')].map(b => b.textContent), hosting,
+      host_space: $("#f-space").value, host_max: Number($("#f-max").value), host_notes: $("#f-hnotes").value.trim() || null,
+      host_verified_only: $("#f-vonly").checked, host_women_only: $("#f-wonly").checked, gender: $("#f-gender").value || null, email_notify: $("#f-notify").checked };
+    if (myProfile && myProfile.verified && (mySettings.gender || null) !== row.gender && !confirm("Changing your gender removes your Verified badge. Continue?")) return;
+    const sv = $("#f-save"); sv.disabled = true; sv.textContent = "Saving…";
+    try {
+      if (pendingAvatar) {
+        const path = me.id + "/avatar.jpg";
+        const { error: ue } = await sb.storage.from("avatars").upload(path, pendingAvatar, { upsert: true, contentType: "image/jpeg", cacheControl: "3600" });
+        if (ue) throw ue;
+        row.avatar_url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl + "?v=" + Date.now();
+      } else if (pendingAvatar === null) { row.avatar_url = null; sb.storage.from("avatars").remove([me.id + "/avatar.jpg"]); }
+      const { error } = await sb.from("profiles").update(row).eq("id", me.id);
+      if (error) throw error;
+    } catch (e) { sv.disabled = false; sv.textContent = "Save profile"; return say(friendly(e)); }
+    sv.disabled = false; sv.textContent = "Save profile";
+    myProfile = await getProfile(me.id, true); await loadSettings();
+    paintMe(); closeDlg($("#profile-dlg")); toast("Profile saved"); renderPosts(true); if (curTab === "members") searchMembers(true);
+  });
+
+  // ---------- Verification ----------
+  function openVerify() { if (!me) return needSignIn(); $("#v-status").hidden = true; openDlg($("#verify-dlg")); }
+  $("#get-verified").addEventListener("click", openVerify);
+  $("#verify-form").addEventListener("submit", async ev => {
+    ev.preventDefault(); const b = $("#v-send"); b.disabled = true;
+    const { error } = await sb.rpc("request_verification", { p_note: $("#v-note").value.trim() });
+    b.disabled = false;
+    if (error) { const s = $("#v-status"); s.textContent = friendly(error); s.hidden = false; return; }
+    closeDlg($("#verify-dlg")); toast("Request sent. We'll email you to set up the video call."); track("verify_request"); await loadSettings(); paintMe();
+  });
+
+  // ---------- Member search ----------
+  let mMode = "", mOffset = 0, mBusy = false;
+  $("#m-mode").addEventListener("click", ev => { const b = ev.target.closest("[data-mode]"); if (!b) return; mMode = b.dataset.mode; document.querySelectorAll("#m-mode .chip").forEach(c => c.setAttribute("aria-pressed", c === b)); searchMembers(true); });
+  $("#msearch").addEventListener("submit", ev => { ev.preventDefault(); searchMembers(true); });
+  $("#m-verified").addEventListener("change", () => searchMembers(true));
+  $("#m-same").addEventListener("change", ev => {
+    const st = $("#m-status");
+    if (ev.target.checked && !(me && myProfile && myProfile.verified && mySettings.gender)) {
+      ev.target.checked = false; st.textContent = me ? "Get verified and set your gender under Privacy and safety to use this filter." : "Sign in, get verified and set your gender to use this filter."; st.hidden = false; return;
+    }
+    st.hidden = true; searchMembers(true);
+  });
+  $("#m-more").addEventListener("click", () => searchMembers(false));
+  async function searchMembers(reset) {
+    if (mBusy) return; mBusy = true;
+    const box = $("#mgrid"); if (reset) { mOffset = 0; box.replaceChildren(el("p", "empty", "Loading members…")); }
+    const { data, error } = await sb.rpc("find_members", { p_q: $("#m-q").value.trim() || null, p_mode: mMode || null, p_verified: $("#m-verified").checked, p_same_gender: $("#m-same").checked, p_limit: 24, p_offset: mOffset });
+    mBusy = false;
+    if (reset) box.replaceChildren();
+    if (error) { box.replaceChildren(el("p", "empty", friendly(error))); $("#m-more").hidden = true; return; }
+    if (reset && !data.length) {
+      const e = el("div", "empty"); e.append(el("p", null, mMode === "host" ? "No hosts match yet. Be one of the first: turn on hosting in your profile." : "No members match. Try another city or interest."));
+      if (me) { const b = el("button", "btn btn-primary", "Edit profile and hosting"); b.type = "button"; b.style.marginTop = "12px"; b.addEventListener("click", () => openProfile(false, "host")); e.append(b); }
+      box.append(e);
+    }
+    data.forEach(m => box.append(memberCard(m)));
+    mOffset += data.length; $("#m-more").hidden = data.length < 24;
+  }
+  function memberCard(m) {
+    const c = el("button", "mcard"); c.type = "button"; c.addEventListener("click", () => openMember(m.id));
+    const h = el("div", "mc-head"); h.append(avatar(m, "lg"));
+    const w = el("div", "who"); const n = el("strong", null, m.display_name); if (m.verified) n.append(vbadge()); w.append(n, el("span", "sub", [m.home_city, m.country].filter(Boolean).join(", ") || "Traveler"));
+    h.append(w); c.append(h);
+    c.append(el("span", "host-pill h-" + m.hosting, HOSTING[m.hosting]));
+    if (m.bio) c.append(el("p", "mc-bio", m.bio));
+    const f = el("div", "mc-foot");
+    f.append(el("span", null, `${m.refs_total} reference${m.refs_total === 1 ? "" : "s"}`));
+    if (m.languages && m.languages.length) f.append(el("span", null, m.languages.slice(0, 3).join(", ")));
+    c.append(f);
+    return c;
+  }
+
+  // ---------- Stay requests ----------
+  let stayHost = null;
+  function openStayRequest(p) {
+    stayHost = p; closeDlg($("#member-dlg"));
+    $("#stay-title").textContent = "Ask " + p.display_name + " to stay";
+    $("#stay-host").textContent = [p.home_city, p.country].filter(Boolean).join(", ") + (p.host_space ? " · " + SPACE[p.host_space] : "") + (p.host_max ? ` · up to ${p.host_max} guest${p.host_max > 1 ? "s" : ""}` : "");
+    const ppl = $("#s-people"); ppl.replaceChildren(); for (let i = 1; i <= (p.host_max || 6); i++) { const o = el("option", null, String(i)); ppl.append(o); }
+    const t = today(); $("#s-arrive").min = t; $("#s-arrive").max = addDays(t, 365); if (!$("#s-arrive").value || $("#s-arrive").value < t) $("#s-arrive").value = addDays(t, 7);
+    $("#s-depart").value = addDays($("#s-arrive").value, 2); syncDepart();
+    $("#s-status").hidden = true; openDlg($("#stay-dlg")); setTimeout(() => $("#s-body").focus(), 50);
+  }
+  function syncDepart() { const a = $("#s-arrive").value; if (!a) return; $("#s-depart").min = addDays(a, 1); $("#s-depart").max = addDays(a, 14); if ($("#s-depart").value <= a || $("#s-depart").value > addDays(a, 14)) $("#s-depart").value = addDays(a, 2); }
+  $("#s-arrive").addEventListener("change", syncDepart);
+  $("#stay-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const st = $("#s-status"), say = m => { st.textContent = m; st.hidden = false; };
+    const a = $("#s-arrive").value, d = $("#s-depart").value, body = $("#s-body").value.trim();
+    if (!a || !d) return say("Pick your arrival and departure dates.");
+    if (a < today()) return say("Pick an arrival date from today on.");
+    if (d <= a || d > addDays(a, 14)) return say("Stays are 1 to 14 nights.");
+    if (body.length < 20) { say("Write a short personal message (at least 20 characters)."); return $("#s-body").focus(); }
+    const b = $("#s-send"); b.disabled = true; b.textContent = "Sending…";
+    const { error } = await sb.from("stay_requests").insert({ host: stayHost.id, arrive: a, depart: d, people: Number($("#s-people").value), body });
+    b.disabled = false; b.textContent = "Send request";
+    if (error) return say(friendly(error));
+    $("#s-body").value = ""; closeDlg($("#stay-dlg")); toast(`Request sent to ${stayHost.display_name}. You'll get an email when they answer.`, 4500); track("stay_request");
+  });
+
+  let staysTab = "in";
+  $("#stabs").addEventListener("click", ev => { const b = ev.target.closest("[data-st]"); if (!b) return; staysTab = b.dataset.st; document.querySelectorAll("#stabs [data-st]").forEach(x => x.setAttribute("aria-selected", x === b)); loadStays(); });
+  function openStays() { if (!me) return needSignIn(); openDlg($("#stays-dlg")); loadStays(); }
+  $("#open-stays").addEventListener("click", openStays);
+  async function refreshStaysCount() {
+    if (!me) return;
+    const { count } = await sb.from("stay_requests").select("id", { count: "exact", head: true }).eq("host", me.id).eq("status", "pending");
+    const n = $("#stays-n"); n.hidden = !count; n.textContent = count || ""; $("#stays-in-n").textContent = count ? `(${count})` : "";
+  }
+  const SSTATUS = { pending: "Waiting for an answer", accepted: "Accepted", declined: "Declined", cancelled: "Cancelled" };
+  async function loadStays() {
+    const box = $("#stays-list"); box.replaceChildren(el("p", "sub", "Loading…"));
+    const col = staysTab === "in" ? "host" : "guest", other = staysTab === "in" ? "guest" : "host";
+    const { data, error } = await sb.from("stay_requests").select(`id,arrive,depart,people,body,status,reply,created_at,updated_at,${other}_p:profiles!stay_requests_${other}_fkey(id,display_name,country,avatar_url,verified)`).eq(col, me.id).order("created_at", { ascending: false }).limit(100);
+    box.replaceChildren();
+    if (error) return box.append(el("p", "empty", "Stays couldn't load."));
+    if (!data.length) return box.append(el("p", "empty", staysTab === "in" ? "No stay requests yet. Turn on hosting in your profile to receive them." : "You haven't asked to stay with anyone yet. Find hosts under Members and hosts."));
+    const t = today();
+    data.forEach(s => {
+      const o = s[other + "_p"] || { display_name: "Traveler" };
+      const c = el("article", "stay s-" + s.status);
+      const h = el("div", "post-head"); const ab = el("button", "av-btn"); ab.type = "button"; ab.append(avatar(o)); ab.addEventListener("click", () => openMember(o.id));
+      const w = el("div", "who"); const nm = el("strong", null, o.display_name); if (o.verified) nm.append(vbadge());
+      w.append(nm, el("span", "sub", `${fmtDay(s.arrive)} – ${fmtDay(s.depart)} · ${s.people} ${s.people === 1 ? "person" : "people"}`));
+      h.append(ab, w, el("span", "spill s-" + s.status, SSTATUS[s.status])); c.append(h, el("p", "text", s.body));
+      if (s.reply) { const r = el("div", "ref-resp"); r.append(el("b", null, (staysTab === "in" ? "You" : o.display_name) + " replied"), el("p", null, s.reply)); c.append(r); }
+      const acts = el("div", "post-actions");
+      const btn = (label, fn, cls) => { const b = el("button", cls || "", label); b.type = "button"; b.addEventListener("click", fn); acts.append(b); return b; };
+      const respond = async (status, reply) => { const { error: e } = await sb.rpc("respond_stay", { p_id: s.id, p_status: status, p_reply: reply || null }); if (e) return toast(friendly(e)); toast(status === "accepted" ? "Accepted. Message your guest to agree on arrival." : status === "declined" ? "Declined" : "Cancelled"); loadStays(); refreshStaysCount(); };
+      if (staysTab === "in" && s.status === "pending") {
+        btn("Accept", () => { const r = prompt("Add a note for your guest (optional)", "Welcome! Message me when you're on your way."); if (r === null) return; respond("accepted", r); }, "primary-act");
+        btn("Decline", () => { const r = prompt("Add a short, kind note (optional)", "Sorry, I can't host on these dates."); if (r === null) return; respond("declined", r); });
+      }
+      if ((s.status === "pending" || s.status === "accepted") && s.depart > t) btn("Cancel", () => { if (confirm("Cancel this stay?")) respond("cancelled"); }, "danger");
+      btn("Message", () => { closeDlg($("#stays-dlg")); openThread(o.id); });
+      if (s.status === "accepted" && s.arrive <= t && t <= addDays(s.depart, 30)) btn("Write a reference", () => openRef(o, staysTab === "in" ? "guest" : "host"));
+      c.append(acts); box.append(c);
+    });
+  }
+
+  // ---------- References ----------
+  let refSubject = null;
+  function openRef(p, kind) {
+    refSubject = p; closeDlg($("#member-dlg")); closeDlg($("#stays-dlg"));
+    $("#ref-title").textContent = "Reference for " + p.display_name;
+    const k = $("#r-kind"); k.replaceChildren();
+    (kind ? [kind] : ["met", "host", "guest", "seller", "buyer"]).forEach(x => { const o = el("option", null, KINDREF[x]); o.value = x; k.append(o); });
+    document.querySelectorAll('#r-tone input').forEach(i => i.checked = false);
+    $("#r-status").hidden = true; openDlg($("#ref-dlg"));
+  }
+  $("#ref-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const st = $("#r-status"), say = m => { st.textContent = m; st.hidden = false; };
+    const tone = (document.querySelector('#r-tone input:checked') || {}).value, body = $("#r-body").value.trim();
+    if (!tone) return say("Choose positive, neutral or negative.");
+    if (body.length < 20) { say("Write at least 20 characters."); return $("#r-body").focus(); }
+    const b = $("#r-send"); b.disabled = true;
+    const { error } = await sb.from("refs").insert({ subject: refSubject.id, kind: $("#r-kind").value, tone, body });
+    b.disabled = false;
+    if (error) return say(friendly(error));
+    $("#r-body").value = ""; closeDlg($("#ref-dlg")); toast("Reference published. Thank you!"); track("reference_write", { kind: $("#r-kind").value });
+    openMember(refSubject.id);
+  });
+
+  // ---------- Hangouts ----------
+  let myHangout = null;
+  $("#hg-filter").addEventListener("change", loadHangouts);
+  async function loadHangouts() {
+    $("#hg-signin").hidden = !!me; $("#hg-form").hidden = !me;
+    const box = $("#hg-list"); box.replaceChildren();
+    if (!me) return;
+    if (!$("#hg-city").value && myProfile && myProfile.home_city) $("#hg-city").value = myProfile.home_city;
+    box.append(el("p", "empty", "Loading…"));
+    let q = sb.from("hangouts").select("member,city,area,plan,until,created_at,who:profiles!hangouts_member_fkey(id,display_name,country,avatar_url,verified)").gt("until", new Date().toISOString()).order("created_at", { ascending: false }).limit(100);
+    const f = $("#hg-filter").value.trim(); if (f) q = q.ilike("city", "%" + f.replace(/[%_\\]/g, "") + "%");
+    const { data, error } = await q;
+    box.replaceChildren();
+    if (error) return box.append(el("p", "empty", "Hangouts couldn't load."));
+    myHangout = (data || []).find(h => h.member === me.id) || null;
+    if (!myHangout) { const { data: mine } = await sb.from("hangouts").select("member,city,area,plan,until").eq("member", me.id).gt("until", new Date().toISOString()).maybeSingle(); myHangout = mine || null; }
+    $("#hg-end").hidden = !myHangout; $("#hg-go").textContent = myHangout ? "Update" : "Show me as around";
+    $("#hg-title").textContent = myHangout ? `You're around until ${new Date(myHangout.until).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "I'm around";
+    if (myHangout) { $("#hg-city").value = myHangout.city; $("#hg-area").value = myHangout.area || ""; $("#hg-plan").value = myHangout.plan; }
+    const others = (data || []).filter(h => h.member !== me.id && !blocked.has(h.member));
+    if (!others.length) return box.append(el("p", "empty", f ? `Nobody is around in ${f} right now. Post yours and others will see it.` : "Nobody is around right now. Be the first: say you're free for a coffee."));
+    others.forEach(h => {
+      const c = el("article", "mcard hang");
+      const hd = el("div", "mc-head"); const ab = el("button", "av-btn"); ab.type = "button"; ab.append(avatar(h.who, "lg")); ab.addEventListener("click", () => openMember(h.member));
+      const w = el("div", "who"); const n = el("strong", null, h.who ? h.who.display_name : "Traveler"); if (h.who && h.who.verified) n.append(vbadge());
+      w.append(n, el("span", "sub", [h.area, h.city].filter(Boolean).join(", "))); hd.append(ab, w); c.append(hd);
+      c.append(el("p", "mc-bio", h.plan));
+      c.append(el("span", "sub", "Around until " + new Date(h.until).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })));
+      const a = el("div", "post-actions"); const m = el("button", "primary-act", "Say hi"); m.type = "button"; m.addEventListener("click", () => openThread(h.member));
+      const v = el("button", null, "Profile"); v.type = "button"; v.addEventListener("click", () => openMember(h.member)); a.append(m, v); c.append(a);
+      box.append(c);
+    });
+  }
+  $("#hg-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const city = $("#hg-city").value.trim(), plan = $("#hg-plan").value.trim(), area = $("#hg-area").value.trim();
+    if (city.length < 2) return toast("Add your city.");
+    if (plan.length < 3) return toast("Say what you feel like doing.");
+    const until = new Date(Date.now() + Number($("#hg-for").value) * 3600000).toISOString();
+    const b = $("#hg-go"); b.disabled = true;
+    const { error } = await sb.from("hangouts").upsert({ city, area: area || null, plan, until }, { onConflict: "member" });
+    b.disabled = false;
+    if (error) return toast(friendly(error));
+    toast("You're showing as around. Stay safe and meet in public places."); track("hangout_post"); loadHangouts();
+  });
+  $("#hg-end").addEventListener("click", async () => { const { error } = await sb.from("hangouts").delete().eq("member", me.id); if (error) return toast(friendly(error)); $("#hg-plan").value = ""; toast("You're no longer shown as around."); loadHangouts(); });
+
+  // ---------- Groups ----------
+  async function renderClubs() {
+    await loadClubs();
+    const box = $("#clubs"); box.replaceChildren();
+    if (!clubs.length) return box.append(el("p", "empty", "No groups yet."));
+    clubs.forEach(c => {
+      const d = el("article", "club");
+      const h = el("div", "club-head"); h.append(el("h3", null, c.name)); if (c.women_only) h.append(el("span", "pill-sm wo", "Women only")); d.append(h);
+      d.append(el("p", null, c.about), el("span", "sub", `${c.member_count} member${c.member_count === 1 ? "" : "s"}`));
+      const a = el("div", "post-actions"); const joined = myClubs.has(c.id);
+      const jb = el("button", joined ? "" : "primary-act", joined ? "Leave" : "Join"); jb.type = "button";
+      jb.addEventListener("click", async () => {
+        if (!me) return needSignIn("Sign in to join groups.");
+        jb.disabled = true;
+        const r = joined ? await sb.from("club_members").delete().eq("club_id", c.id).eq("member", me.id) : await sb.from("club_members").insert({ club_id: c.id });
+        jb.disabled = false;
+        if (r.error) { if (/women_only/.test(r.error.message)) { toast("This group is for women. Set your gender under Privacy and safety to join.", 4500); return openProfile(false, "safety"); } return toast(friendly(r.error)); }
+        if (joined) myClubs.delete(c.id); else { myClubs.add(c.id); track("group_join", { group: c.slug }); toast("You joined " + c.name); }
+        renderClubs();
+      });
+      const see = el("button", null, "See posts"); see.type = "button"; see.addEventListener("click", () => setClubFilter(c.id));
+      a.append(jb, see);
+      if (joined) { const pb = el("button", null, "Post in group"); pb.type = "button"; pb.addEventListener("click", () => { filterClub = String(c.id); openCompose("story"); }); a.append(pb); }
+      if (me && (c.created_by === me.id || (myProfile && myProfile.is_admin)) && c.created_by) { const x = el("button", "danger", "Delete group"); x.type = "button"; x.addEventListener("click", async () => { if (!confirmDelete("this group")) return; const { error } = await sb.from("clubs").delete().eq("id", c.id); if (error) return toast(friendly(error)); renderClubs(); }); a.append(x); }
+      d.append(a); box.append(d);
+    });
+  }
+  $("#club-new").addEventListener("click", () => {
+    if (!me) return needSignIn("Sign in to start a group.");
+    $("#cl-women-wrap").hidden = mySettings.gender !== "woman"; $("#cl-women").checked = false; $("#cl-status").hidden = true; openDlg($("#club-dlg"));
+  });
+  $("#club-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const name = $("#cl-name").value.trim(), about = $("#cl-about").value.trim(), st = $("#cl-status"), say = m => { st.textContent = m; st.hidden = false; };
+    if (name.length < 3) return say("Give the group a name (at least 3 characters).");
+    if (about.length < 10) return say("Say what the group is about (at least 10 characters).");
+    const slug = (name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "group") + "-" + Math.random().toString(36).slice(2, 6);
+    const { data, error } = await sb.from("clubs").insert({ slug, name, about, women_only: $("#cl-women").checked }).select("id").single();
+    if (error) return say(friendly(error));
+    myClubs.add(data.id); $("#cl-name").value = ""; $("#cl-about").value = ""; closeDlg($("#club-dlg")); toast("Group created. Invite people by sharing posts in it."); track("group_create"); renderClubs();
+  });
+
+  loadClubs().then(() => renderPosts(true)).then(showLinkedPost).then(routeHash);
 })();
 
 </script>

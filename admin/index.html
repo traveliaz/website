@@ -309,6 +309,7 @@ footer .logo{color:#FFFFFF;--logo-pink:#FF3D7F}
 .more-cities a:hover{border-color:var(--pink);color:var(--pink)}
 .card .free{font-size:.82rem;color:var(--ok);font-weight:600;margin-top:6px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.langs span[aria-current]{font-weight:700}
 </style>
 <style>
 /* tour booking dialog */
@@ -573,7 +574,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
         <h2 style="font-size:1.15rem">Team sign-in</h2>
         <p class="sub">Only Traveliaz team accounts can open this page.</p>
         <div class="auth-btns">
-          <button class="btn btn-google" type="button" id="g-in">Continue with Google</button>
+          <button class="btn btn-google" type="button" id="g-in" hidden>Continue with Google</button>
           <form id="email-in" class="email-in" novalidate><label for="e-addr" class="sr-only">Email address</label><input id="e-addr" type="email" autocomplete="email" placeholder="you@traveliaz.com" required><button class="btn btn-ghost" type="submit">Email me a sign-in link</button></form>
           <p class="status" id="auth-status" hidden></p>
         </div>
@@ -588,6 +589,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
           <button class="chip" role="tab" type="button" data-tab="payouts" aria-selected="false">Payouts</button>
           <button class="chip" role="tab" type="button" data-tab="reports" aria-selected="false">Community reports <span id="n-reports"></span></button>
           <button class="chip" role="tab" type="button" data-tab="listings" aria-selected="false">Listings to check <span id="n-listings"></span></button>
+          <button class="chip" role="tab" type="button" data-tab="verify" aria-selected="false">Verification <span id="n-verify"></span></button>
           <button class="chip" role="tab" type="button" data-tab="groups" aria-selected="false">Group tours</button>
         </div>
         <div class="panel" id="ad-panel"><p class="sub">Loading…</p></div>
@@ -614,6 +616,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
     <p class="social"><span class="social-t">Follow Traveliaz</span><a href="https://www.facebook.com/traveliaz" target="_blank" rel="noopener me" aria-label="Traveliaz on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2H7.2V12H10v10h4V12h2.8l.4-3.5z"/></svg></a><a href="https://www.instagram.com/traveliaaz/" target="_blank" rel="noopener me" aria-label="Traveliaz on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7c-.1-1.6-.4-3-1.6-4.2C19.1 1.6 17.6 1.2 16 1.1 14.4 1 9.6 1 8 1.1c-1.6.1-3 .4-4.2 1.6C2.6 3.9 2.2 5.4 2.1 7 2 8.6 2 13.4 2.1 15c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.6 3.5C7.9 3 10.9 3.1 12.3 3.1s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a href="https://www.youtube.com/@traveliaz" target="_blank" rel="noopener me" aria-label="Traveliaz on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></a></p>
     <p class="legal">© 2017–2027 Traveliaz. All rights reserved. Booking.com, Expedia, Hostelworld, Klook, Localrent, Economybookings, Kiwitaxi and Airalo are trademarks of their owners. Prices in EGP use reference rates of 54 EGP per USD and 58 EGP per EUR (Central Bank of Egypt, December 2026); hostel prices are converted from Hostelworld's euro rates. Some links are affiliate links: Traveliaz may earn a commission at no extra cost to you. Photos from Unsplash.</p>
     <p class="legal-links"><a href="/terms/">Terms of use and booking</a> · <a href="/privacy/">Privacy policy</a> · <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
+    <p class="legal-links langs"><span class="sr-only">Language: </span><span aria-current="true">English</span> · <a href="/ar/" hreflang="ar" lang="ar">العربية</a> · <a href="/es/" hreflang="es" lang="es">Español</a> · <a href="/fr/" hreflang="fr" lang="fr">Français</a> · <a href="/de/" hreflang="de" lang="de">Deutsch</a></p>
     <p class="credit">Website designed by <a href="https://egowebservices.com/" target="_blank" rel="noopener">EGO Web Services LLC</a></p>
   </div>
 </footer>
@@ -638,6 +641,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
   let me = null, tab = "apps", stats = [], affs = [];
 
   const redirectTo = location.origin + "/admin/";
+  fetch(SB_URL + "/auth/v1/settings", { headers: { apikey: SB_KEY } }).then(r => r.json()).then(j => { if (j && j.external && j.external.google) { $("#g-in").hidden = false; const o = document.getElementById("g-or"); if (o) o.hidden = false; } }).catch(() => {});
   const showAuth = m => { const s = $("#auth-status"); s.textContent = m; s.hidden = false; };
   $("#g-in").addEventListener("click", async () => { const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo } }); if (error) showAuth("Google sign-in isn't set up yet. Use the email link."); });
   $("#email-in").addEventListener("submit", async ev => { ev.preventDefault(); const em = $("#e-addr").value.trim(); const { error } = await sb.auth.signInWithOtp({ email: em, options: { emailRedirectTo: redirectTo } }); showAuth(error ? "Couldn't send the link: " + error.message : `Check ${em} for the sign-in link.`); });
@@ -659,6 +663,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
       sb.rpc("affiliate_stats", { p_days: 30 }), sb.from("affiliates").select("*").order("created_at", { ascending: false }),
       sb.from("referrals").select("id", { count: "exact", head: true }).eq("status", "pending").neq("kind", "partner_click"),
       sb.rpc("admin_reports"), sb.rpc("clicks_by_day", { p_days: 30 })]);
+    sb.rpc("admin_verify_list").then(({ data }) => { const n = (data || []).filter(x => x.status === "pending").length; $("#n-verify").textContent = n ? `(${n})` : ""; });
     stats = s.data || []; affs = a.data || [];
     const pendingApps = affs.filter(x => x.status === "pending").length;
     $("#n-apps").textContent = pendingApps ? `(${pendingApps})` : ""; $("#n-refs").textContent = pend.count ? `(${pend.count})` : ""; $("#n-reports").textContent = (rep.data || []).length ? `(${rep.data.length})` : "";
@@ -679,6 +684,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
     if (tab === "payouts") return renderPayouts(p);
     if (tab === "groups") return renderGroups(p);
     if (tab === "listings") return renderListings(p);
+    if (tab === "verify") return renderVerify(p);
     return renderReports(p);
   }
   const table = (cols) => { const w = el("div", "tbl-wrap"), t = el("table", "tbl"), th = el("thead"), tr = el("tr"); cols.forEach(c => { const h = el("th", c.endsWith("$") ? "num" : null, c.replace(/\$$/, "")); tr.append(h); }); th.append(tr); t.append(th); const tb = el("tbody"); t.append(tb); w.append(t); return { w, tb }; };
@@ -791,9 +797,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
     if (!lastReports.length) return p.append(el("p", "sub", "No reports. The community is behaving."));
     lastReports.forEach(r => {
       const c = el("div", "side-card"); c.style.marginTop = "6px";
-      c.append(el("strong", null, (r.reply_id ? "Reply on: " : "Post: ") + (r.post_title || "(deleted)")), el("p", "sub", `Reported by ${r.reporter || "a member"} · ${date(r.created_at)} · "${r.reason}"`));
+      c.append(el("strong", null, r.member_id ? "Member: " + (r.member_name || "(deleted)") : (r.reply_id ? "Reply on: " : "Post: ") + (r.post_title || "(deleted)")), el("p", "sub", `Reported by ${r.reporter || "a member"} · ${date(r.created_at)} · "${r.reason}"`));
       if (r.content) c.append(el("p", null, r.content.slice(0, 600)));
       const x = el("div", "dash-actions");
+      if (r.member_id) {
+        const l = el("a", "link", "Open profile"); l.href = "/community/#member-" + r.member_id; l.target = "_blank"; x.append(l);
+        x.append(btn("Dismiss", async () => { await sb.from("reports").delete().eq("id", r.id); toast("Report dismissed"); refresh(); }));
+        c.append(x); p.append(c); return;
+      }
       x.append(btn("Delete content", async () => { if (!confirm("Delete this content for everyone?")) return; const q = r.reply_id ? sb.from("replies").delete().eq("id", r.reply_id) : sb.from("posts").delete().eq("id", r.post_id); const { error } = await q; if (error) return toast(error.message); await sb.from("reports").delete().eq("id", r.id); toast("Deleted"); refresh(); }, "btn btn-primary"),
                btn("Keep it", async () => { await sb.from("reports").delete().eq("id", r.id); toast("Report dismissed"); refresh(); }));
       if (r.post_id) { const l = el("a", "link", "Open post"); l.href = "/community/#post-" + r.post_id; l.target = "_blank"; x.append(l); }
@@ -803,7 +814,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
   async function renderListings(p) {
     p.append(el("h3", null, "Listings to check"));
     p.append(el("p", "sub", "Marketplace listings the automatic filter held back: borderline words such as massage, currency or bar, or a phone number or link. Prohibited goods are blocked before they get here."));
-    const { data, error } = await sb.from("posts").select("id,city,title,body,category,price_usd,review_reason,created_at,author:profiles(display_name)").eq("status", "review").order("created_at");
+    const { data, error } = await sb.from("posts").select("id,city,title,body,category,price_usd,review_reason,created_at,author:profiles!posts_author_fkey(display_name)").eq("status", "review").order("created_at");
     if (error) return p.append(el("p", "sub", "Couldn't load listings: " + error.message));
     const n = document.getElementById("n-listings"); if (n) n.textContent = data && data.length ? "(" + data.length + ")" : "";
     if (!data || !data.length) return p.append(el("p", "sub", "Nothing waiting. New held listings appear here."));
@@ -819,6 +830,23 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
       });
       card.append(row, msg); p.append(card);
     });
+  }
+  async function renderVerify(p) {
+    p.append(el("h3", null, "Verification requests"));
+    p.append(el("p", "sub", "Email the member to set up a 5-minute video call. Check that their photo ID matches their profile name and face, then approve. Don't keep a copy of the ID."));
+    const { data, error } = await sb.rpc("admin_verify_list");
+    if (error) return p.append(el("p", "sub", "Couldn't load requests: " + error.message));
+    if (!data || !data.length) return p.append(el("p", "sub", "No requests yet."));
+    const { w, tb } = table(["Member", "Email", "Free", "Asked", "Refs$", "Status", ""]);
+    data.forEach(v => {
+      const tr = el("tr"); const act = el("td");
+      const nm = el("td"); const a = el("a", "link", v.display_name); a.href = "/community/#member-" + v.member; a.target = "_blank"; nm.append(a, el("div", "sub", (v.country || "") + " · since " + date(v.member_since)));
+      const em = el("td"); if (v.email) { const m = el("a", "link", v.email); m.href = "mailto:" + v.email + "?subject=" + encodeURIComponent("Your Traveliaz verification call") + "&body=" + encodeURIComponent("Hi " + v.display_name + ",\n\nThanks for asking to get verified on Traveliaz. Could we do a 5-minute video call? Please reply with a time that suits you, and have a photo ID ready. We won't keep a copy of it.\n\nThe Traveliaz team"); em.append(m); } else em.textContent = "–";
+      if (v.status === "pending") { act.append(btn("Approve", async () => { const { error: e } = await sb.rpc("admin_verify", { p_member: v.member, p_approve: true }); if (e) return toast(e.message); toast("Verified"); render(); }, "btn btn-primary"), btn("Decline", async () => { if (!confirm("Decline this request? They can ask again in 30 days.")) return; const { error: e } = await sb.rpc("admin_verify", { p_member: v.member, p_approve: false }); if (e) return toast(e.message); toast("Declined"); render(); })); }
+      else if (v.status === "approved") act.append(btn("Remove badge", async () => { if (!confirm("Remove the Verified badge?")) return; const { error: e } = await sb.rpc("admin_verify", { p_member: v.member, p_approve: false }); if (e) return toast(e.message); toast("Badge removed"); render(); }));
+      tr.append(nm, em, el("td", null, v.note || "–"), el("td", null, date(v.created_at)), el("td", "num", String(v.refs)), el("td", null, v.status), act); tb.append(tr);
+    });
+    p.append(w);
   }
   async function renderGroups(p) {
     p.append(el("h3", null, "Group tours"));
